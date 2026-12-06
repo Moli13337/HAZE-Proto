@@ -1,0 +1,5212 @@
+syntax = "proto2";
+package PBClient;
+
+enum MSGID {
+    HEARTBEAT = 1000;
+    CLIENT_VERIFY_REQ = 1001;
+    CLIENT_VERIFY_ACK = 1002;
+    CLIENT_VERIFY_NTF = 1003;
+    CLIENT_GOODS_REQ = 1004;
+    CLIENT_GOODS_ACK = 1005;
+    CLIENT_GOODS_NTF = 1006;
+    CLIENT_PVE_BATTLE_REQ = 1007;
+    CLIENT_PVE_BATTLE_ACK = 1008;
+    CLIENT_PVE_BATTLE_NTF = 1009;
+    CLIENT_LEVEL_INFO_REQ = 1010;
+    CLIENT_LEVEL_INFO_ACK = 1011;
+    CLIENT_LEVEL_INFO_NTF = 1012;
+    CLIENT_RECRUIT_REQ = 1013;
+    CLIENT_RECRUIT_ACK = 1014;
+    CLIENT_RECRUIT_NTF = 1015;
+    CLIENT_SIGN_IN_REQ = 1016;
+    CLIENT_SIGN_IN_ACK = 1017;
+    CLIENT_SIGN_IN_NTF = 1018;
+    CLIENT_TASK_PERFORM_REQ = 1019;
+    CLIENT_TASK_PERFORM_ACK = 1020;
+    CLIENT_TASK_PERFORM_NTF = 1021;
+    CLIENT_HERO_STAR_REQ = 1022;
+    CLIENT_HERO_STAR_ACK = 1023;
+    CLIENT_HERO_STAR_NTF = 1024;
+    CLIENT_HERO_LEVEL_UP_REQ = 1025;
+    CLIENT_HERO_LEVEL_UP_ACK = 1026;
+    CLIENT_HERO_LEVEL_UP_NTF = 1027;
+    CLIENT_HERO_DATA_REQ = 1028;
+    CLIENT_HERO_DATA_ACK = 1029;
+    CLIENT_HERO_DATA_NTF = 1030;
+    CLIENT_HERO_SKILL_UP_REQ = 1031;
+    CLIENT_HERO_SKILL_UP_ACK = 1032;
+    CLIENT_HERO_SKILL_UP_NTF = 1033;
+    CLIENT_ARMOR_MAKE_REQ = 1034;
+    CLIENT_ARMOR_MAKE_ACK = 1035;
+    CLIENT_ARMOR_MAKE_NTF = 1036;
+    CLIENT_ARMOR_UP_GRADE_REQ = 1037;
+    CLIENT_ARMOR_UP_GRADE_ACK = 1038;
+    CLIENT_ARMOR_UP_GRADE_NTF = 1039;
+    CLIENT_SET_LEVEL_STAR_REQ = 1040;
+    CLIENT_SET_LEVEL_STAR_ACK = 1041;
+    CLIENT_SET_LEVEL_STAR_NTF = 1042;
+    CLIENT_ARMOR_UP_EXP_REQ = 1043;
+    CLIENT_ARMOR_UP_EXP_ACK = 1044;
+    CLIENT_ARMOR_UP_EXP_NTF = 1045;
+    CLIENT_ARMOR_EXPLOIT_REQ = 1046;
+    CLIENT_ARMOR_EXPLOIT_ACK = 1047;
+    CLIENT_ARMOR_EXPLOIT_NTF = 1048;
+    CLIENT_DECOMPOSE_REQ = 1049;
+    CLIENT_DECOMPOSE_ACK = 1050;
+    CLIENT_DECOMPOSE_NTF = 1051;
+    CLIENT_EQUIP_DATA_REQ = 1052;
+    CLIENT_EQUIP_DATA_ACK = 1053;
+    CLIENT_EQUIP_DATA_NTF = 1054;
+    CLIENT_USE_GOODS_REQ = 1055;
+    CLIENT_USE_GOODS_ACK = 1056;
+    CLIENT_USE_GOODS_NTF = 1057;
+    CLIENT_USE_GOODS_CHOOSE_REQ = 1058;
+    CLIENT_USE_GOODS_CHOOSE_ACK = 1059;
+    CLIENT_USE_GOODS_CHOOSE_NTF = 1060;
+    CLIENT_HERO_AWAKEN_REQ = 1061;
+    CLIENT_HERO_AWAKEN_ACK = 1062;
+    CLIENT_HERO_AWAKEN_NTF = 1063;
+    CLIENT_EQUIP_UP_REQ = 1064;
+    CLIENT_EQUIP_UP_ACK = 1065;
+    CLIENT_EQUIP_UP_NTF = 1066;
+    CLIENT_EQUIP_SUPPLY_REQ = 1067;
+    CLIENT_EQUIP_SUPPLY_ACK = 1068;
+    CLIENT_EQUIP_SUPPLY_NTF = 1069;
+    CLIENT_EMAIL_DATA_REQ = 1070;
+    CLIENT_EMAIL_DATA_ACK = 1071;
+    CLIENT_EMAIL_DATA_NTF = 1072;
+    CLIENT_EMAIL_GOODS_REQ = 1073;
+    CLIENT_EMAIL_GOODS_ACK = 1074;
+    CLIENT_EMAIL_GOODS_NTF = 1075;
+    CLIENT_EMAIL_DELETE_REQ = 1076;
+    CLIENT_EMAIL_DELETE_ACK = 1077;
+    CLIENT_EMAIL_DELETE_NTF = 1078;
+    CLIENT_EMAIL_GOODS_ALL_REQ = 1079;
+    CLIENT_EMAIL_GOODS_ALL_ACK = 1080;
+    CLIENT_EMAIL_GOODS_ALL_NTF = 1081;
+    CLIENT_EMAIL_DELETE_ALL_REQ = 1082;
+    CLIENT_EMAIL_DELETE_ALL_ACK = 1083;
+    CLIENT_EMAIL_DELETE_ALL_NTF = 1084;
+    CLIENT_HERO_CHANGE_ARMOR_REQ = 1085;
+    CLIENT_HERO_CHANGE_ARMOR_ACK = 1086;
+    CLIENT_HERO_CHANGE_ARMOR_NTF = 1087;
+    CLIENT_BUY_GOODS_REQ = 1088;
+    CLIENT_BUY_GOODS_ACK = 1089;
+    CLIENT_BUY_GOODS_NTF = 1090;
+    CLIENT_EXPAND_REQ = 1091;
+    CLIENT_EXPAND_ACK = 1092;
+    CLIENT_EXPAND_NTF = 1093;
+    CLIENT_CHOOSE_MENU_ROLE_REQ = 1094;
+    CLIENT_CHOOSE_MENU_ROLE_ACK = 1095;
+    CLIENT_CHOOSE_MENU_ROLE_NTF = 1096;
+    CLIENT_CHOOSE_NIKE_REQ = 1097;
+    CLIENT_CHOOSE_NIKE_ACK = 1098;
+    CLIENT_CHOOSE_NIKE_NTF = 1099;
+    CLIENT_SET_TITLE_REQ = 1100;
+    CLIENT_SET_TITLE_ACK = 1101;
+    CLIENT_SET_TITLE_NTF = 1102;
+    CLIENT_EMAIL_LOOK_REQ = 1103;
+    CLIENT_EMAIL_LOOK_ACK = 1104;
+    CLIENT_EMAIL_LOOK_NTF = 1105;
+    CLIENT_TASK_GET_REQ = 1106;
+    CLIENT_TASK_GET_ACK = 1107;
+    CLIENT_TASK_GET_NTF = 1108;
+    CLIENT_SAVE_PROGRESS_REQ = 1109;
+    CLIENT_SAVE_PROGRESS_ACK = 1110;
+    CLIENT_SAVE_PROGRESS_NTF = 1111;
+    CLIENT_GET_MANUAL_REQ = 1112;
+    CLIENT_GET_MANUAL_ACK = 1113;
+    CLIENT_GET_MANUAL_NTF = 1114;
+    CLIENT_WRITE_MANUAL_REQ = 1115;
+    CLIENT_WRITE_MANUAL_ACK = 1116;
+    CLIENT_WRITE_MANUAL_NTF = 1117;
+    CLIENT_GET_SCORE_REWARD_REQ = 1118;
+    CLIENT_GET_SCORE_REWARD_ACK = 1119;
+    CLIENT_GET_SCORE_REWARD_NTF = 1120;
+    CLIENT_JOIN_CHAT_REQ = 1121;
+    CLIENT_JOIN_CHAT_ACK = 1122;
+    CLIENT_JOIN_CHAT_NTF = 1123;
+    CLIENT_CHAT_REQ = 1124;
+    CLIENT_CHAT_ACK = 1125;
+    CLIENT_CHAT_NTF = 1126;
+    CLIENT_TEAM_DATA_REQ = 1127;
+    CLIENT_TEAM_DATA_ACK = 1128;
+    CLIENT_TEAM_DATA_NTF = 1129;
+    CLIENT_TEAM_SAVE_REQ = 1130;
+    CLIENT_TEAM_SAVE_ACK = 1131;
+    CLIENT_TEAM_SAVE_NTF = 1132;
+    CLIENT_CHAT_ADDR_REQ = 1133;
+    CLIENT_CHAT_ADDR_ACK = 1134;
+    CLIENT_CHAT_ADDR_NTF = 1135;
+    CLIENT_GET_SCROLL_BOX_REQ = 1136;
+    CLIENT_GET_SCROLL_BOX_ACK = 1137;
+    CLIENT_GET_SCROLL_BOX_NTF = 1138;
+    CLIENT_BOSS_BATTLE_REQ = 1139;
+    CLIENT_BOSS_BATTLE_ACK = 1140;
+    CLIENT_BOSS_BATTLE_NTF = 1141;
+    CLIENT_BOSS_DATA_REQ = 1142;
+    CLIENT_BOSS_DATA_ACK = 1143;
+    CLIENT_BOSS_DATA_NTF = 1144;
+    CLIENT_BOSS_RANK_REQ = 1145;
+    CLIENT_BOSS_RANK_ACK = 1146;
+    CLIENT_BOSS_RANK_NTF = 1147;
+    CLIENT_BOSS_BATTLE_TEXT_REQ = 1148;
+    CLIENT_BOSS_BATTLE_TEXT_ACK = 1149;
+    CLIENT_BOSS_BATTLE_TEXT_NTF = 1150;
+    CLIENT_USE_BOSS_S_BATTLE_REQ = 1151;
+    CLIENT_USE_BOSS_S_BATTLE_ACK = 1152;
+    CLIENT_USE_BOSS_S_BATTLE_NTF = 1153;
+    CLIENT_HIGH_LADDER_DATA_REQ = 1154;
+    CLIENT_HIGH_LADDER_DATA_ACK = 1155;
+    CLIENT_HIGH_LADDER_DATA_NTF = 1156;
+    CLIENT_HIGH_LADDER_BATTLE_REQ = 1157;
+    CLIENT_HIGH_LADDER_BATTLE_ACK = 1158;
+    CLIENT_HIGH_LADDER_BATTLE_NTF = 1159;
+    CLIENT_HIGH_LADDER_BATTLE_RESULT_REQ = 1160;
+    CLIENT_HIGH_LADDER_BATTLE_RESULT_ACK = 1161;
+    CLIENT_HIGH_LADDER_BATTLE_RESULT_NTF = 1162;
+    CLIENT_HIGH_LADDER_PLAY_BACK_REQ = 1163;
+    CLIENT_HIGH_LADDER_PLAY_BACK_ACK = 1164;
+    CLIENT_HIGH_LADDER_PLAY_BACK_NTF = 1165;
+    CLIENT_SET_HEAD_REQ = 1166;
+    CLIENT_SET_HEAD_ACK = 1167;
+    CLIENT_SET_HEAD_NTF = 1168;
+    CLIENT_SET_HEAD_FRAME_REQ = 1169;
+    CLIENT_SET_HEAD_FRAME_ACK = 1170;
+    CLIENT_SET_HEAD_FRAME_NTF = 1171;
+    CLIENT_SET_SIGNATURE_REQ = 1172;
+    CLIENT_SET_SIGNATURE_ACK = 1173;
+    CLIENT_SET_SIGNATURE_NTF = 1174;
+    CLIENT_GET_HIGH_LADDER_BASE_REQ = 1175;
+    CLIENT_GET_HIGH_LADDER_BASE_ACK = 1176;
+    CLIENT_GET_HIGH_LADDER_BASE_NTF = 1177;
+    CLIENT_GET_HIGH_LADDER_RANK_REQ = 1178;
+    CLIENT_GET_HIGH_LADDER_RANK_ACK = 1179;
+    CLIENT_GET_HIGH_LADDER_RANK_NTF = 1180;
+    CLIENT_GET_RED_TOWER_REWARD_REQ = 1181;
+    CLIENT_GET_RED_TOWER_REWARD_ACK = 1182;
+    CLIENT_GET_RED_TOWER_REWARD_NTF = 1183;
+    CLIENT_GET_GUIDE_REWARD_REQ = 1184;
+    CLIENT_GET_GUIDE_REWARD_ACK = 1185;
+    CLIENT_GET_GUIDE_REWARD_NTF = 1186;
+    CLIENT_BUY_VIGOR_REQ = 1187;
+    CLIENT_BUY_VIGOR_ACK = 1188;
+    CLIENT_BUY_VIGOR_NTF = 1189;
+    CLIENT_BUY_BLADDER_REQ = 1190;
+    CLIENT_BUY_BLADDER_ACK = 1191;
+    CLIENT_BUY_BLADDER_NTF = 1192;
+    CLIENT_BUY_SLADDER_REQ = 1193;
+    CLIENT_BUY_SLADDER_ACK = 1194;
+    CLIENT_BUY_SLADDER_NTF = 1195;
+    CLIENT_GET_BUY_NUMBER_REQ = 1196;
+    CLIENT_GET_BUY_NUMBER_ACK = 1197;
+    CLIENT_GET_BUY_NUMBER_NTF = 1198;
+    CLIENT_GET_HOME_DATA_REQ = 1199;
+    CLIENT_GET_HOME_DATA_ACK = 1200;
+    CLIENT_GET_HOME_DATA_NTF = 1201;
+    CLIENT_BUILD_HOME_REQ = 1202;
+    CLIENT_BUILD_HOME_ACK = 1203;
+    CLIENT_BUILD_HOME_NTF = 1204;
+    CLIENT_HOME_REAP_REQ = 1205;
+    CLIENT_HOME_REAP_ACK = 1206;
+    CLIENT_HOME_REAP_NTF = 1207;
+    CLIENT_START_HOME_EXPEDITION_REQ = 1208;
+    CLIENT_START_HOME_EXPEDITION_ACK = 1209;
+    CLIENT_START_HOME_EXPEDITION_NTF = 1210;
+    CLIENT_HOME_MAKE_REQ = 1211;
+    CLIENT_HOME_MAKE_ACK = 1212;
+    CLIENT_HOME_MAKE_NTF = 1213;
+    CLIENT_NEW_RECRUIT_REQ = 1214;
+    CLIENT_NEW_RECRUIT_ACK = 1215;
+    CLIENT_NEW_RECRUIT_NTF = 1216;
+    CLIENT_NEW_RECRUIT_GET_REQ = 1217;
+    CLIENT_NEW_RECRUIT_GET_ACK = 1218;
+    CLIENT_NEW_RECRUIT_GET_NTF = 1219;
+    CLIENT_SWEEP_LEVEL_STAR_REQ = 1220;
+    CLIENT_SWEEP_LEVEL_STAR_ACK = 1221;
+    CLIENT_SWEEP_LEVEL_STAR_NTF = 1222;
+    CLIENT_GET_GAME_INFO_REQ = 1223;
+    CLIENT_GET_GAME_INFO_ACK = 1224;
+    CLIENT_GET_GAME_INFO_NTF = 1225;
+    CLIENT_REPORT_GAME_INFO_REQ = 1226;
+    CLIENT_REPORT_GAME_INFO_ACK = 1227;
+    CLIENT_REPORT_GAME_INFO_NTF = 1228;
+    CLIENT_ANSWER_GAME_INFO_REQ = 1229;
+    CLIENT_ANSWER_GAME_INFO_ACK = 1230;
+    CLIENT_ANSWER_GAME_INFO_NTF = 1231;
+    CLIENT_END_HOME_EXPEDITION_REQ = 1232;
+    CLIENT_END_HOME_EXPEDITION_ACK = 1233;
+    CLIENT_END_HOME_EXPEDITION_NTF = 1234;
+    CLIENT_GET_HOME_EXPEDITION_REQ = 1235;
+    CLIENT_GET_HOME_EXPEDITION_ACK = 1236;
+    CLIENT_GET_HOME_EXPEDITION_NTF = 1237;
+    CLIENT_GET_FRIEND_INFO_REQ = 1238;
+    CLIENT_GET_FRIEND_INFO_ACK = 1239;
+    CLIENT_GET_FRIEND_INFO_NTF = 1240;
+    CLIENT_FRIEND_APPLY_REQ = 1241;
+    CLIENT_FRIEND_APPLY_ACK = 1242;
+    CLIENT_FRIEND_APPLY_NTF = 1243;
+    CLIENT_FRIEND_APPROVAL_REQ = 1244;
+    CLIENT_FRIEND_APPROVAL_ACK = 1245;
+    CLIENT_FRIEND_APPROVAL_NTF = 1246;
+    CLIENT_FRIEND_SUPPORT_GET_REQ = 1247;
+    CLIENT_FRIEND_SUPPORT_GET_ACK = 1248;
+    CLIENT_FRIEND_SUPPORT_GET_NTF = 1249;
+    CLIENT_FRIEND_SUPPORT_CHANGE_REQ = 1250;
+    CLIENT_FRIEND_SUPPORT_CHANGE_ACK = 1251;
+    CLIENT_FRIEND_SUPPORT_CHANGE_NTF = 1252;
+    CLIENT_FRIEND_SUPPORT_REAP_REQ = 1253;
+    CLIENT_FRIEND_SUPPORT_REAP_ACK = 1254;
+    CLIENT_FRIEND_SUPPORT_REAP_NTF = 1255;
+    CLIENT_FRIEND_SEARCH_REQ = 1256;
+    CLIENT_FRIEND_SEARCH_ACK = 1257;
+    CLIENT_FRIEND_SEARCH_NTF = 1258;
+    CLIENT_FRIEND_INFO_REQ = 1259;
+    CLIENT_FRIEND_INFO_ACK = 1260;
+    CLIENT_FRIEND_INFO_NTF = 1261;
+    CLIENT_FRIEND_SET_REMARK_REQ = 1262;
+    CLIENT_FRIEND_SET_REMARK_ACK = 1263;
+    CLIENT_FRIEND_SET_REMARK_NTF = 1264;
+    CLIENT_FRIEND_LIKE_REQ = 1265;
+    CLIENT_FRIEND_LIKE_ACK = 1266;
+    CLIENT_FRIEND_LIKE_NTF = 1267;
+    CLIENT_FRIEND_DEL_REQ = 1268;
+    CLIENT_FRIEND_DEL_ACK = 1269;
+    CLIENT_FRIEND_DEL_NTF = 1270;
+    CLIENT_TEXT_BATTLE_REQ = 1271;
+    CLIENT_TEXT_BATTLE_ACK = 1272;
+    CLIENT_TEXT_BATTLE_NTF = 1273;
+    CLIENT_TEXT_BATTLE_ATTR_REQ = 1274;
+    CLIENT_TEXT_BATTLE_ATTR_ACK = 1275;
+    CLIENT_TEXT_BATTLE_ATTR_NTF = 1276;
+    CLIENT_BATTLE_SUPPORT_REQ = 1277;
+    CLIENT_BATTLE_SUPPORT_ACK = 1278;
+    CLIENT_BATTLE_SUPPORT_NTF = 1279;
+    CLIENT_CHOOSE_BATTLE_REWARD_REQ = 1280;
+    CLIENT_CHOOSE_BATTLE_REWARD_ACK = 1281;
+    CLIENT_CHOOSE_BATTLE_REWARD_NTF = 1282;
+    CLIENT_SET_LEVEL_STAR_EX_REQ = 1283;
+    CLIENT_SET_LEVEL_STAR_EX_ACK = 1284;
+    CLIENT_SET_LEVEL_STAR_EX_NTF = 1285;
+    CLIENT_HIGH_LADDER_BATTLE_EX_REQ = 1286;
+    CLIENT_HIGH_LADDER_BATTLE_EX_ACK = 1287;
+    CLIENT_HIGH_LADDER_BATTLE_EX_NTF = 1288;
+    CLIENT_CHOOSE_LADDER_BATTLE_REWARD_REQ = 1289;
+    CLIENT_CHOOSE_LADDER_BATTLE_REWARD_ACK = 1290;
+    CLIENT_CHOOSE_LADDER_BATTLE_REWARD_NTF = 1291;
+    CLIENT_ACTIVITY_GET_REQ = 1292;
+    CLIENT_ACTIVITY_GET_ACK = 1293;
+    CLIENT_ACTIVITY_GET_NTF = 1294;
+    CLIENT_ACTIVITY_GET_REWARD_REQ = 1295;
+    CLIENT_ACTIVITY_GET_REWARD_ACK = 1296;
+    CLIENT_ACTIVITY_GET_REWARD_NTF = 1297;
+    CLIENT_TOWER_REWARD_REQ = 1298;
+    CLIENT_TOWER_REWARD_ACK = 1299;
+    CLIENT_TOWER_REWARD_NTF = 1300;
+    CLIENT_TOWER_BATTLE_REQ = 1301;
+    CLIENT_TOWER_BATTLE_ACK = 1302;
+    CLIENT_TOWER_BATTLE_NTF = 1303;
+    CLIENT_GUIDE_REWARD_REQ = 1304;
+    CLIENT_GUIDE_REWARD_ACK = 1305;
+    CLIENT_GUIDE_REWARD_NTF = 1306;
+    CLIENT_GUIDE_BATTLE_REQ = 1307;
+    CLIENT_GUIDE_BATTLE_ACK = 1308;
+    CLIENT_GUIDE_BATTLE_NTF = 1309;
+    CLIENT_GET_RAND_SHOP_ITEM_REQ = 1310;
+    CLIENT_GET_RAND_SHOP_ITEM_ACK = 1311;
+    CLIENT_GET_RAND_SHOP_ITEM_NTF = 1312;
+    CLIENT_BUY_RAND_SHOP_ITEM_REQ = 1313;
+    CLIENT_BUY_RAND_SHOP_ITEM_ACK = 1314;
+    CLIENT_BUY_RAND_SHOP_ITEM_NTF = 1315;
+    CLIENT_BUY_PASSES_LEVEL_REQ = 1316;
+    CLIENT_BUY_PASSES_LEVEL_ACK = 1317;
+    CLIENT_BUY_PASSES_LEVEL_NTF = 1318;
+    CLIENT_SET_EVENT_BOSS_LEVEL_STAR_REQ = 1319;
+    CLIENT_SET_EVENT_BOSS_LEVEL_STAR_ACK = 1320;
+    CLIENT_SET_EVENT_BOSS_LEVEL_STAR_NTF = 1321;
+    CLIENT_HOMEBASE_BUILD_REQ = 1322;
+    CLIENT_HOMEBASE_BUILD_ACK = 1323;
+    CLIENT_HOMEBASE_BUILD_NTF = 1324;
+    CLIENT_HIGH_LADDER_PLAY_BACK_EX_REQ = 1325;
+    CLIENT_HIGH_LADDER_PLAY_BACK_EX_ACK = 1326;
+    CLIENT_HIGH_LADDER_PLAY_BACK_EX_NTF = 1327;
+    CLIENT_CHOOSE_HOME_ROLE_REQ = 1328;
+    CLIENT_CHOOSE_HOME_ROLE_ACK = 1329;
+    CLIENT_CHOOSE_HOME_ROLE_NTF = 1330;
+    CLIENT_RECONNECT_REQ = 1331;
+    CLIENT_RECONNECT_ACK = 1332;
+    CLIENT_SHARE_REQ = 1333;
+    CLIENT_SHARE_ACK = 1334;
+    CLIENT_SHARE_NTF = 1335;
+    CLIENT_ACTIVITY_MOVE_REQ = 1336;
+    CLIENT_ACTIVITY_MOVE_ACK = 1337;
+    CLIENT_ACTIVITY_MOVE_NTF = 1338;
+    CLIENT_CDKEY_REQ = 1339;
+    CLIENT_CDKEY_ACK = 1340;
+    CLIENT_CDKEY_NTF = 1341;
+    CLIENT_BOSS_BATTLE_E_REQ = 1342;
+    CLIENT_BOSS_BATTLE_E_ACK = 1343;
+    CLIENT_BOSS_BATTLE_E_NTF = 1344;
+    CLIENT_BOSS_DATA_E_REQ = 1345;
+    CLIENT_BOSS_DATA_E_ACK = 1346;
+    CLIENT_BOSS_DATA_E_NTF = 1347;
+    CLIENT_BOSS_RANK_E_REQ = 1348;
+    CLIENT_BOSS_RANK_E_ACK = 1349;
+    CLIENT_BOSS_RANK_E_NTF = 1350;
+    CLIENT_BOSS_BATTLE_TEXT_E_REQ = 1351;
+    CLIENT_BOSS_BATTLE_TEXT_E_ACK = 1352;
+    CLIENT_BOSS_BATTLE_TEXT_E_NTF = 1353;
+    CLIENT_HERO_FAVOR_UP_REQ = 1354;
+    CLIENT_HERO_FAVOR_UP_ACK = 1355;
+    CLIENT_HERO_FAVOR_UP_NTF = 1356;
+    CLIENT_SKILLMATERIALS_MAKE_REQ = 1357;
+    CLIENT_SKILLMATERIALS_MAKE_ACK = 1358;
+    CLIENT_SKILLMATERIALS_MAKE_NTF = 1359;
+    CLIENT_PVP_BACKGROUND_SET_REQ = 1360;
+    CLIENT_PVP_BACKGROUND_SET_ACK = 1361;
+    CLIENT_PVP_BACKGROUND_SET_NTF = 1362;
+    CLIENT_GET_CLUB_INFO_REQ = 1363;
+    CLIENT_GET_CLUB_INFO_ACK = 1364;
+    CLIENT_GET_CLUB_INFO_NTF = 1365;
+    CLIENT_CREATE_CLUB_INFO_REQ = 1366;
+    CLIENT_CREATE_CLUB_INFO_ACK = 1367;
+    CLIENT_CREATE_CLUB_INFO_NTF = 1368;
+    CLIENT_JOIN_CLUB_REQ = 1369;
+    CLIENT_JOIN_CLUB_ACK = 1370;
+    CLIENT_JOIN_CLUB_NTF = 1371;
+    CLIENT_CLUB_DONATE_REQ = 1372;
+    CLIENT_CLUB_DONATE_ACK = 1373;
+    CLIENT_CLUB_DONATE_NTF = 1374;
+    CLIENT_CLUB_SKILL_REQ = 1375;
+    CLIENT_CLUB_SKILL_ACK = 1376;
+    CLIENT_CLUB_SKILL_NTF = 1377;
+    CLIENT_AUDIT_CLUB_REQ = 1378;
+    CLIENT_AUDIT_CLUB_ACK = 1379;
+    CLIENT_AUDIT_CLUB_NTF = 1380;
+    CLIENT_CLUB_CHAT_REQ = 1381;
+    CLIENT_CLUB_CHAT_ACK = 1382;
+    CLIENT_CLUB_CHAT_NTF = 1383;
+    CLIENT_MODIFY_CLUB_REQ = 1384;
+    CLIENT_MODIFY_CLUB_ACK = 1385;
+    CLIENT_MODIFY_CLUB_NTF = 1386;
+    CLIENT_CHANGE_BIRTHDAY_REQ = 1387;
+    CLIENT_CHANGE_BIRTHDAY_ACK = 1388;
+    CLIENT_CHANGE_BIRTHDAY_NTF = 1389;
+    CLIENT_CHANGE_SKIN_REQ = 1390;
+    CLIENT_CHANGE_SKIN_ACK = 1391;
+    CLIENT_CHANGE_SKIN_NTF = 1392;
+    CLIENT_GET_LOTTERY_LOG_REQ = 1393;
+    CLIENT_GET_LOTTERY_LOG_ACK = 1394;
+    CLIENT_GET_LOTTERY_LOG_NTF = 1395;
+    CLIENT_CHANGE_LOCK_REQ = 1396;
+    CLIENT_CHANGE_LOCK_ACK = 1397;
+    CLIENT_CHANGE_LOCK_NTF = 1398;
+    CLIENT_CANCEL_HOME_EXPEDITION_REQ = 1399;
+    CLIENT_CANCEL_HOME_EXPEDITION_ACK = 1400;
+    CLIENT_CANCEL_HOME_EXPEDITION_NTF = 1401;
+    CLIENT_GET_MONTHLY_TOWER_REQ = 1402;
+    CLIENT_GET_MONTHLY_TOWER_ACK = 1403;
+    CLIENT_GET_MONTHLY_TOWER_NTF = 1404;
+    CLIENT_MONTHLY_TOWER_FIGHT_REQ = 1405;
+    CLIENT_MONTHLY_TOWER_FIGHT_ACK = 1406;
+    CLIENT_MONTHLY_TOWER_FIGHT_NTF = 1407;
+    CLIENT_TOWER_HERO_RESET_REQ = 1408;
+    CLIENT_TOWER_HERO_RESET_ACK = 1409;
+    CLIENT_TOWER_HERO_RESET_NTF = 1410;
+    CLIENT_GET_SERVER_TIME_REQ = 1411;
+    CLIENT_GET_SERVER_TIME_ACK = 1412;
+    CLIENT_GET_SERVER_TIME_NTF = 1413;
+    CLIENT_DROP_INFO_REQ = 1414;
+    CLIENT_DROP_INFO_ACK = 1415;
+    CLIENT_DROP_INFO_NTF = 1416;
+    CLIENT_SET_HERO_SKILL_REQ = 1417;
+    CLIENT_SET_HERO_SKILL_ACK = 1418;
+    CLIENT_SET_HERO_SKILL_NTF = 1419;
+    CLIENT_EVENT_EXPANSION_UP_REQ = 1420;
+    CLIENT_EVENT_EXPANSION_UP_ACK = 1421;
+    CLIENT_EVENT_EXPANSION_UP_NTF = 1422;
+    CLIENT_EVENT_TWISTER_GAME_UP_REQ = 1423;
+    CLIENT_EVENT_TWISTER_GAME_UP_ACK = 1424;
+    CLIENT_EVENT_TWISTER_GAME_UP_NTF = 1425;
+    CLIENT_EVENT_TWISTER_GAME_RESET_REQ = 1426;
+    CLIENT_EVENT_TWISTER_GAME_RESET_ACK = 1427;
+    CLIENT_EVENT_TWISTER_GAME_RESET_NTF = 1428;
+    CLIENT_EVENT_TWISTER_GAME_LOTTERY_REQ = 1429;
+    CLIENT_EVENT_TWISTER_GAME_LOTTERY_ACK = 1430;
+    CLIENT_EVENT_TWISTER_GAME_LOTTERY_NTF = 1431;
+    CLIENT_LEVEL_DROP_INFO_REQ = 1432;
+    CLIENT_LEVEL_DROP_INFO_ACK = 1433;
+    CLIENT_LEVEL_DROP_INFO_NTF = 1434;
+    CLIENT_GET_MONTH_TOWER_RANK_REQ = 1435;
+    CLIENT_GET_MONTH_TOWER_RANK_ACK = 1436;
+    CLIENT_GET_MONTH_TOWER_RANK_NTF = 1437;
+    CLIENT_GET_N_GAME_INFO_REQ = 1438;
+    CLIENT_GET_N_GAME_INFO_ACK = 1439;
+    CLIENT_GET_N_GAME_INFO_NTF = 1440;
+    CLIENT_N_GAME_PHASE_UP_REQ = 1441;
+    CLIENT_N_GAME_PHASE_UP_ACK = 1442;
+    CLIENT_N_GAME_PHASE_UP_NTF = 1443;
+    CLIENT_N_GAME_FINISH_REQ = 1444;
+    CLIENT_N_GAME_FINISH_ACK = 1445;
+    CLIENT_N_GAME_FINISH_NTF = 1446;
+    CLIENT_GET_N_GAME_REWARD_REQ = 1447;
+    CLIENT_GET_N_GAME_REWARD_ACK = 1448;
+    CLIENT_GET_N_GAME_REWARD_NTF = 1449;
+    CLIENT_BOSS_BATTLE_M_REQ = 1450;
+    CLIENT_BOSS_BATTLE_M_ACK = 1451;
+    CLIENT_BOSS_BATTLE_M_NTF = 1452;
+    CLIENT_BOSS_BATTLE_M_SETTLE_NTF = 1453;
+    CLIENT_BOSS_DATA_M_REQ = 1454;
+    CLIENT_BOSS_DATA_M_ACK = 1455;
+    CLIENT_BOSS_DATA_M_NTF = 1456;
+    CLIENT_BOSS_RANK_M_REQ = 1457;
+    CLIENT_BOSS_RANK_M_ACK = 1458;
+    CLIENT_BOSS_RANK_M_NTF = 1459;
+    CLIENT_BOSS_BATTLE_TEXT_M_REQ = 1460;
+    CLIENT_BOSS_BATTLE_TEXT_M_ACK = 1461;
+    CLIENT_BOSS_BATTLE_TEXT_M_NTF = 1462;
+    CLIENT_JOIN_CLUB_CHAT_REQ = 1983;
+    CLIENT_JOIN_CLUB_CHAT_ACK = 1984;
+    CLIENT_RECRUIT_REPEAT_REQ = 1985;
+    CLIENT_RECRUIT_REPEAT_ACK = 1986;
+    CLIENT_SPECIAL_EQUIP_MAKE_REQ = 10000;
+    CLIENT_SPECIAL_EQUIP_MAKE_ACK = 10001;
+    CLIENT_SPECIAL_EQUIP_MAKE_NTF = 10002;
+    CLIENT_SPECIAL_EQUIP_UP_LEVEL_REQ = 10003;
+    CLIENT_SPECIAL_EQUIP_UP_LEVEL_ACK = 10004;
+    CLIENT_SPECIAL_EQUIP_UP_LEVEL_NTF = 10005;
+    CLIENT_SPECIAL_EQUIP_UP_GRADE_REQ = 10006;
+    CLIENT_SPECIAL_EQUIP_UP_GRADE_ACK = 10007;
+    CLIENT_SPECIAL_EQUIP_UP_GRADE_NTF = 10008;
+    CLIENT_SUMMER_AWARD_REQ = 10009;
+    CLIENT_SUMMER_AWARD_ACK = 10010;
+    CLIENT_SUMMER_AWARD_NTF = 10011;
+    CLIENT_UPDATE_PAY_PACK_REQ = 10012;
+    CLIENT_UPDATE_PAY_PACK_ACK = 10013;
+    CLIENT_RECHARGE_INFO_REQ = 10014;
+    CLIENT_RECHARGE_INFO_ACK = 10015;
+    CLIENT_RECHARGE_INFO_NTF = 10016;
+    CLIENT_REGRESSION_ONCE_AWARD_REQ = 10017;
+    CLIENT_REGRESSION_ONCE_AWARD_ACK = 10018;
+    CLIENT_REGRESSION_ONCE_AWARD_NTF = 10019;
+    CLIENT_REGRESSION_SIGN_AWARD_REQ = 10020;
+    CLIENT_REGRESSION_SIGN_AWARD_ACK = 10021;
+    CLIENT_REGRESSION_SIGN_AWARD_NTF = 10022;
+    CLIENT_LIGHT_DARK_RECRUIT_REQ = 10023;
+    CLIENT_LIGHT_DARK_RECRUIT_ACK = 10024;
+    CLIENT_LIGHT_DARK_RECRUIT_NTF = 10025;
+    CLIENT_OTHER_PRICE_LOGIN_NTF = 1987;
+    CLIENT_MARQUEE_NTF = 1988;
+    CLIENT_HAS_NEW_FRIENDSUPPORT_INFO_NTF = 1989;
+    CLIENT_HAS_NEW_ORDER_INFO_NTF = 1990;
+    CLIENT_HAS_NEW_FRIEND_INFO_NTF = 1991;
+    CLIENT_SERVICE_CLOSE_NTF = 1992;
+    CLIENT_STATISTICS_CHOOSE_NTF = 1993;
+    CLIENT_NEW_EMAIL_NTF = 1994;
+    CLIENT_DEED_STATISTICS_REQ = 1995;
+    CLIENT_VERSION_INFO = 1996;
+    CLIENT_LINE_INFO = 1997;
+    CLIENT_REGISTER_RESULT = 1998;
+    CLIENT_LOGIN_RESULT = 1999;
+    CLIENT_TASK_REWARD_ONE_KEY_REQ = 2001;
+    CLIENT_TASK_REWARD_ONE_KEY_ACK = 2002;
+    CLIENT_PAY_PACK_INFO_NTF = 2005;
+    CLIENT_SHOP_LIST_REQ = 2007;
+    CLIENT_SHOP_LIST_ACK = 2008;
+    CLIENT_SHOP_LIST_NTF = 2009;
+    CLIENT_INNER_TOWER_RESET_REQ = 2010;
+    CLIENT_INNER_TOWER_RESET_ACK = 2011;
+    CLIENT_INNER_TOWER_RESET_NTF = 2012;
+    CLIENT_INNER_TOWER_HERO_RESET_REQ = 2013;
+    CLIENT_INNER_TOWER_HERO_RESET_ACK = 2014;
+    CLIENT_INNER_TOWER_HERO_RESET_NTF = 2015;
+    CLIENT_INNER_TOWER_BUFF_SELECT_REQ = 2016;
+    CLIENT_INNER_TOWER_BUFF_SELECT_ACK = 2017;
+    CLIENT_INNER_TOWER_BUFF_SELECT_NTF = 2018;
+    CLIENT_INNER_TOWER_GET_PT_REWARD_REQ = 2019;
+    CLIENT_INNER_TOWER_GET_PT_REWARD_ACK = 2020;
+    CLIENT_INNER_TOWER_GET_PT_REWARD_NTF = 2021;
+    CLIENT_LIMIT_SIGN2_REQ = 2022;
+    CLIENT_LIMIT_SIGN2_ACK = 2023;
+    CLIENT_LIMIT_SIGN2_NTF = 2024;
+    CLIENT_MONTHLY_TOWER_SCORE_NTF = 2025;
+    CLIENT_FRIEND_FIGHT_REQ = 2026;
+    CLIENT_FRIEND_FIGHT_ACK = 2027;
+    CLIENT_FRIEND_FIGHT_NTF = 2028;
+    CLIENT_CAKE_BUILD_REQ = 2029;
+    CLIENT_CAKE_BUILD_ACK = 2030;
+    CLIENT_CAKE_BUILD_NTF = 2031;
+    CLIENT_SEND_GIFT_REQ = 2032;
+    CLIENT_SEND_GIFT_ACK = 2033;
+    CLIENT_SEND_GIFT_NTF = 2034;
+    CLIENT_RETURN_GIFT_REQ = 2035;
+    CLIENT_RETURN_GIFT_ACK = 2036;
+    CLIENT_RETURN_GIFT_NTF = 2037;
+    CLIENT_GET_GIFT_INFO_REQ = 2038;
+    CLIENT_GET_GIFT_INFO_ACK = 2039;
+    CLIENT_GET_GIFT_INFO_NTF = 2040;
+    CLIENT_LIMIT_SIGN2_LOGIN_NTF = 2041;
+    CLIENT_SELECT_UP_NTF = 2042;
+    CLIENT_GET_POOL_PROPS_REQ = 2043;
+    CLIENT_GET_POOL_PROPS_ACK = 2044;
+    CLIENT_GET_POOL_PROPS_NTF = 2045;
+    CLIENT_SELECT_UP_GACHA_REQ = 2046;
+    CLIENT_SELECT_UP_GACHA_ACK = 2047;
+    CLIENT_SELECT_UP_GACHA_NTF = 2048;
+    CLIENT_SELECT_ROLE_UP_REQ = 2049;
+    CLIENT_SELECT_ROLE_UP_ACK = 2050;
+    CLIENT_SELECT_ROLE_UP_NTF = 2051;
+    CLIENT_GET_MOON_PVP_RANK_REQ = 2052;
+    CLIENT_GET_MOON_PVP_RANK_ACK = 2053;
+    CLIENT_GET_MOON_PVP_RANK_NTF = 2054;
+    CLIENT_MOON_PVP_FIGHT_REQ = 2055;
+    CLIENT_MOON_PVP_FIGHT_ACK = 2056;
+    CLIENT_MOON_PVP_FIGHT_FIRST_NTF = 2057;
+    CLIENT_MOON_PVP_FIGHT_SECOND_NTF = 2058;
+    CLIENT_GET_MOON_PVP_RECORD_REQ = 2059;
+    CLIENT_GET_MOON_PVP_RECORD_ACK = 2060;
+    CLIENT_GET_MOON_PVP_RECORD_NTF = 2061;
+    CLIENT_SAVE_ERROR_INFO_REQ = 2062;
+    CLIENT_SAVE_ERROR_INFO_ACK = 2063;
+    CLIENT_LIMIT_SIGN_REQ = 2064;
+    CLIENT_LIMIT_SIGN_ACK = 2065;
+    CLIENT_LIMIT_SIGN_NTF = 2066;
+    CLIENT_GET_LADDER_SCORE_INFO_REQ = 2067;
+    CLIENT_GET_LADDER_SCORE_INFO_ACK = 2068;
+    CLIENT_GET_LADDER_SCORE_INFO_NTF = 2069;
+    CLIENT_GET_CHAMPION_SCORE_RANK_REQ = 2070;
+    CLIENT_GET_CHAMPION_SCORE_RANK_ACK = 2071;
+    CLIENT_GET_CHAMPION_SCORE_RANK_NTF = 2072;
+    CLIENT_SKIN_RANDOM_REQ = 2073;
+    CLIENT_SKIN_RANDOM_ACK = 2074;
+    CLIENT_SKIN_RANDOM_NTF = 2075;
+    CLIENT_GET_CHAMPION_MATCH_REQ = 2076;
+    CLIENT_GET_CHAMPION_MATCH_ACK = 2077;
+    CLIENT_GET_CHAMPION_MATCH_NTF = 2078;
+    CLIENT_GET_CHAMPION_HISTORY_REQ = 2079;
+    CLIENT_GET_CHAMPION_HISTORY_ACK = 2080;
+    CLIENT_GET_CHAMPION_HISTORY_NTF = 2081;
+    CLIENT_CHAMPION_VOTE_REQ = 2082;
+    CLIENT_CHAMPION_VOTE_ACK = 2083;
+    CLIENT_CHAMPION_VOTE_NTF = 2084;
+    CLIENT_LIMIT_SIGN2_INFO_REQ = 2085;
+    CLIENT_LIMIT_SIGN2_INFO_ACK = 2086;
+    CLIENT_LIMIT_SIGN2_INFO_NTF = 2087;
+    CLIENT_ACTIVITY_LIST_REQ = 2094;
+    CLIENT_ACTIVITY_LIST_ACK = 2095;
+    CLIENT_ACTIVITY_LIST_NTF = 2096;
+    CLIENT_SET_SEQUIPOFF_REQ = 2097;
+    CLIENT_SET_SEQUIPOFF_ACK = 2098;
+    CLIENT_SET_SEQUIPOFF_NTF = 2099;
+    CLIENT_SET_FRIEND_BLOCK_REQ = 2204;
+    CLIENT_SET_FRIEND_BLOCK_ACK = 2205;
+    CLIENT_SET_FRIEND_BLOCK_NTF = 2206;
+    CLIENT_OPEN_NEW_ACTIVITY_NTF = 2207;
+    CLIENT_GET_CLIENT_REWARD_REQ = 2208;
+    CLIENT_GET_CLIENT_REWARD_ACK = 2209;
+    CLIENT_GET_CLIENT_REWARD_NTF = 2210;
+    CLIENT_CLAIM_CLIENT_REWARD_REQ = 2211;
+    CLIENT_CLAIM_CLIENT_REWARD_ACK = 2212;
+    CLIENT_CLAIM_CLIENT_REWARD_NTF = 2213;
+    CLIENT_GET_INV_CODE_REQ = 2214;
+    CLIENT_GET_INV_CODE_ACK = 2215;
+    CLIENT_GET_INV_CODE_NTF = 2216;
+    CLIENT_USE_INV_CODE_REQ = 2217;
+    CLIENT_USE_INV_CODE_ACK = 2218;
+    CLIENT_USE_INV_CODE_NTF = 2219;
+    CLIENT_CLAIM_INV_REWARD_REQ = 2220;
+    CLIENT_CLAIM_INV_REWARD_ACK = 2221;
+    CLIENT_CLAIM_INV_REWARD_NTF = 2222;
+    CLIENT_INV_UPDATE_NTF = 2223;
+    CLIENT_BINGO_INFO_REQ = 2224;
+    CLIENT_BINGO_INFO_ACK = 2225;
+    CLIENT_BINGO_INFO_NTF = 2226;
+    CLIENT_BINGO_DRAW_REQ = 2227;
+    CLIENT_BINGO_DRAW_ACK = 2228;
+    CLIENT_BINGO_DRAW_NTF = 2229;
+    CLIENT_GET_CHAMPION_HISTORY_TEAM_REQ = 2230;
+    CLIENT_GET_CHAMPION_HISTORY_TEAM_ACK = 2231;
+    CLIENT_GET_CHAMPION_HISTORY_TEAM_NTF = 2232;
+    CLIENT_CHANGE_HERO_LEVEL_STAR_REQ = 2233;
+    CLIENT_CHANGE_HERO_LEVEL_STAR_ACK = 2234;
+    CLIENT_CHANGE_HERO_LEVEL_STAR_NTF = 2235;
+    CLIENT_CHANGE_SEQUIP_LEVEL_STAR_REQ = 2236;
+    CLIENT_CHANGE_SEQUIP_LEVEL_STAR_ACK = 2237;
+    CLIENT_CHANGE_SEQUIP_LEVEL_STAR_NTF = 2238;
+    CLIENT_DOUBLE_BOSS_REQ = 2239;
+    CLIENT_DOUBLE_BOSS_ACK = 2240;
+    CLIENT_DOUBLE_BOSS_NTF = 2241;
+    CLIENT_DOUBLE_BOSS_DATA_REQ = 2242;
+    CLIENT_DOUBLE_BOSS_DATA_ACK = 2243;
+    CLIENT_DOUBLE_BOSS_DATA_NTF = 2244;
+    CLIENT_DOUBLE_BOSS_RANK_REQ = 2245;
+    CLIENT_DOUBLE_BOSS_RANK_ACK = 2246;
+    CLIENT_DOUBLE_BOSS_RANK_NTF = 2247;
+    CLIENT_DOUBLE_BOSS_CLAIM_REWARDS_REQ = 2248;
+    CLIENT_DOUBLE_BOSS_CLAIM_REWARDS_ACK = 2249;
+    CLIENT_DOUBLE_BOSS_CLAIM_REWARDS_NTF = 2250;
+    CLIENT_DOUBLE_BOSS_DONE_REQ = 2251;
+    CLIENT_DOUBLE_BOSS_DONE_ACK = 2252;
+    CLIENT_DOUBLE_BOSS_DONE_NTF = 2253;
+}
+message PayCard {
+    required int32 cardID = 1;
+    required int64 buyTime = 2;
+    required int64 remaining = 3;
+}
+
+message ClientHasNewOrderInfoNTF {
+    message MonthCard {
+        required int64 buyTime = 1;
+        required int64 remaining = 2;
+    }
+    message BigMonthCard {
+        required int64 buyTime = 1;
+        required int32 version = 2;
+    }
+    message PassesLevel {
+        optional int32 activityId = 1;
+        optional int32 version = 2;
+        optional int32 score = 3;
+        optional int64 uTime = 4;
+    }
+    message FundCard {
+        required int64 buyTime = 1;
+        required int32 version = 2;
+    }
+    message event {
+        required int32 ID = 1;
+        required int64 Recharge = 2;
+    }
+    repeated .PBClient.GoodsItem goods = 1;
+    optional .PBClient.ClientHasNewOrderInfoNTF.MonthCard card = 2;
+    optional .PBClient.ClientHasNewOrderInfoNTF.BigMonthCard bigCard = 3;
+    required int64 recharge = 4;
+    optional .PBClient.ClientHasNewOrderInfoNTF.PassesLevel passesLevel = 5;
+    required int32 id = 6;
+    optional .PBClient.ClientHasNewOrderInfoNTF.FundCard fundCard = 7;
+    repeated .PBClient.ShopInfo shops = 8;
+    repeated .PBClient.GoodsItem allGoods = 9;
+    repeated .PBClient.ClientHasNewOrderInfoNTF.event events = 10;
+    repeated .PBClient.PayCard cards = 11;
+    optional .PBClient.VigorInfo vigor = 12;
+}
+
+message ClientReconnectREQ {
+    required string token = 1;
+    optional int32 isText = 2;
+    optional string ver = 3;
+}
+
+message ClientReconnectACK {
+    required int32 errNo = 1;
+}
+
+message ClientHasNewFriendSupportInfoNTF {
+    optional string rev = 1;
+}
+
+message ClientHasNewFriendInfoNTF {
+    optional string rev = 1;
+}
+
+message ClientNewEmailNTF {
+    optional string rev = 1;
+}
+
+message ClientStatisticsChooseNTF {
+    optional string rev = 1;
+}
+
+message LineInfo {
+    required int32 length = 1;
+    required int32 location = 2;
+    required int32 serverLength = 3;
+}
+
+message HeartbeatMSG {
+    optional string rev = 1;
+}
+
+message GoodsItem {
+    required int32 goodsType = 1;
+    required int32 goodsID = 2;
+    required int32 goodsNum = 3;
+}
+
+message VigorInfo {
+    required int32 vigorNum = 1;
+    required int64 vigorTime = 2;
+}
+
+message ShopInfo {
+    required int32 shopID = 1;
+    required int32 shopCount = 2;
+}
+
+message LevelInfo {
+    required int32 levelID = 1;
+    required int32 levelStar = 2;
+    required int32 levelCount = 3;
+    required int32 levelPerfectCount = 4;
+}
+
+message HeroInfo {
+    required int32 heroID = 1;
+    required int32 heroLevel = 2;
+    required int32 heroExp = 3;
+    required int32 heroStar = 4;
+    required int32 heroAwaken = 5;
+    required int32 heroSkillLevel = 6;
+    required int32 heroArmor1 = 7;
+    required int32 heroArmor2 = 8;
+    required int64 heroCTime = 9;
+    required int32 heroFavor = 10;
+    required int32 heroCurSkill = 11;
+    required int32 heroFlag = 12;
+    required int32 heroDefArmor1 = 13;
+    required int32 heroDefArmor2 = 14;
+    required int32 sEquipOff = 15;
+    required int32 heroMaxLevel = 16;
+    required int32 heroMaxStar = 17;
+}
+
+message LotteryInfo {
+    required int32 lotteryID = 1;
+    required int32 lotteryCount = 2;
+    required int32 lotteryUP = 3;
+}
+
+message ArmorInfo {
+    message SlotGroup {
+        required int32 group = 1;
+        required int32 roleID = 2;
+        required int32 slotID = 3;
+    }
+    required int32 ID = 1;
+    required int32 armorProperties = 2;
+    required int32 armorID = 3;
+    required int32 armorExp = 4;
+    required int32 armorType = 5;
+    required int32 armorSkill = 6;
+    required int32 armorRoleID = 7;
+    required int32 armorSlot = 8;
+    required int32 armorUpCount = 9;
+    required int64 armorGTime = 10;
+    required int32 armorStatus = 11;
+    repeated .PBClient.ArmorInfo.SlotGroup armorGroup = 12;
+}
+
+message EquipInfo {
+    required int32 equipID = 1;
+    required int32 equipLevel = 2;
+}
+
+message SEquipInfo {
+    required int32 ID = 1;
+    required int32 Level = 2;
+    required int32 Grade = 3;
+    required int32 maxLevel = 4;
+    required int32 maxGrade = 5;
+}
+
+message EmailInfo {
+    required uint64 emailID = 1;
+    required int32 emailType = 2;
+    required string emailName = 3;
+    required string emailHead = 4;
+    required string emailTitle = 5;
+    required string emailTxt = 6;
+    repeated .PBClient.GoodsItem emailGoods = 7;
+    required int64 emailGTime = 8;
+    required int64 emailETime = 9;
+    required int32 emailStatus = 10;
+    required string emailParam = 11;
+}
+
+message Statistic {
+    required int32 statisticID = 1;
+    required int32 statisticValue = 2;
+}
+
+message TaskInfo {
+    required int32 taskID = 1;
+    required int32 taskType = 2;
+}
+
+message Ranknfo {
+    required int32 score = 1;
+    required int32 rank = 2;
+    required string nike = 3;
+    required int32 head = 4;
+    required int32 headFrame = 5;
+    required int32 level = 6;
+    required int32 count = 7;
+    required string title = 8;
+    required int32 id = 9;
+    optional int32 rankLevel = 10;
+}
+
+message FighterBase {
+    required int32 index = 1;
+    required int32 roleID = 2;
+}
+
+message FighterAttr {
+    required .PBClient.FighterBase base = 1;
+    required int32 star = 2;
+    required int32 level = 3;
+    required int32 awaken = 4;
+    required int32 skill = 5;
+    required int32 body = 6;
+    required int32 boss = 7;
+    required int32 armorID1 = 8;
+    required int32 armorRatio1 = 9;
+    required int32 armorSkill1 = 10;
+    required int32 armorID2 = 11;
+    required int32 armorRatio2 = 12;
+    required int32 armorSkill2 = 13;
+    repeated int32 equipLevel = 14;
+    required int32 favor = 15;
+    required bool heroFlag = 16;
+    optional .PBClient.SEquipInfo SEquip = 17;
+}
+
+message TryHeroPropInfo {
+    repeated .PBClient.Fighter data = 1;
+}
+
+message TryHeroList {
+    repeated .PBClient.TryHeroInfo data = 1;
+}
+
+message TryHeroInfo {
+    required int32 uid = 1;
+    required int32 roleID = 2;
+    required int32 pos = 3;
+    required int32 atkOrder = 4;
+}
+
+message TeamInfo {
+    required int32 index = 1;
+    required string name = 2;
+    repeated .PBClient.FighterBase data = 3;
+    optional .PBClient.TryHeroList tryHero = 4;
+}
+
+message TowerInfo {
+    required int32 towerID = 1;
+    repeated int32 reward = 2;
+}
+
+message HighLadderBase {
+    required int32 rank = 1;
+    required int32 score = 2;
+    required int32 maxRankLevel = 3;
+    required int32 maxScore = 4;
+    required int32 lastRankLevel = 5;
+    required int32 lastScore = 6;
+    required int32 attackWin = 7;
+    required int32 attackLos = 8;
+    required int32 defendWin = 9;
+    required int32 defendLos = 10;
+    optional int32 rankLevel = 11;
+    optional int32 championTop = 12;
+}
+
+message HomeInfo {
+    required int32 homeId = 1;
+    required int64 cTime = 2;
+    required int64 uTime = 3;
+}
+
+message ExpeditionInfo {
+    required int32 id = 1;
+    required int32 expeditionId = 2;
+    repeated int32 heroIds = 3;
+    required int32 status = 4;
+    required int64 uTime = 5;
+}
+
+message Donate {
+    required int32 id = 1;
+    required int32 count = 2;
+}
+
+message Regression {
+    required int64 CreateAt = 1;
+    required int64 CloseDAt = 2;
+    required bool Status = 3;
+    required int32 RewardCount = 4;
+    required string RewardIDS = 5;
+    required bool OnceStatus = 6;
+    required int32 Interval = 7;
+}
+
+message ClientGoodsREQ {
+    optional string rev = 1;
+}
+
+message ClientGoodsACK {
+    required int32 errNo = 1;
+}
+
+message ClientGoodsNTF {
+    required int32 expand = 1;
+    repeated .PBClient.GoodsItem goods = 2;
+    repeated .PBClient.ArmorInfo armor = 3;
+}
+
+message MarqueeItem {
+    required int32 id = 1;
+    required int64 startTime = 2;
+    required int64 stopTime = 3;
+    required int64 intervalTime = 4;
+    required string text = 5;
+}
+
+message ActivityItem {
+    required int32 userId = 1;
+    required int32 activityId = 2;
+    required int32 version = 3;
+    required int32 score = 4;
+    required int64 uTime = 5;
+    required string reward = 6;
+    required int64 recharge = 7;
+    required int32 rewardCount = 8;
+    required int64 rewardTime = 9;
+    required .PBClient.TimeInfo timeInfo = 10;
+    required int32 ExpansionLevel = 11;
+    required int32 poolID = 12;
+    required string goods = 13;
+    repeated .PBClient.RoleBonus roleBonus = 14;
+}
+
+message RoleBonus {
+    required int32 levelID = 1;
+    repeated .PBClient.RoleBonusRole roleBonusRole = 2;
+}
+
+message RoleBonusRole {
+    required int32 roleID = 1;
+    repeated .PBClient.RoleBonusItem roleBonusItem = 2;
+}
+
+message RoleBonusItem {
+    required string item = 1;
+    required int32 BonusPer = 2;
+}
+
+message ClientVerifyREQ {
+    required string token = 1;
+    optional int32 isText = 2;
+    optional string ver = 3;
+}
+
+message ClientVerifyACK {
+    required int32 errNo = 1;
+}
+
+message TimeInfo {
+    required int32 ID = 1;
+    required int32 timeType = 2;
+    required string openWeek = 3;
+    required string dayOpenTime = 4;
+    required string dayEndTime = 5;
+    required int64 openTime = 6;
+    required int64 endTime = 7;
+}
+
+message LimitSignUnit {
+    required int32 activityId = 1;
+    required int32 day = 2;
+    required string time = 3;
+    optional int32 ableDay = 4;
+}
+
+message ClientVerifyNTF {
+    message RecruitIndex {
+        required int32 recruitID = 1;
+        required int32 recruitIndex = 2;
+    }
+    required int32 errNo = 1;
+    optional int32 userID = 2;
+    optional string nike = 3;
+    optional int32 head = 4;
+    optional int32 alliance = 5;
+    optional int32 level = 6;
+    optional int32 exp = 7;
+    optional int32 status = 8;
+    optional int64 cTime = 9;
+    optional int64 uTime = 10;
+    optional int32 reNameNum = 11;
+    optional string title = 12;
+    optional int32 mSign = 13;
+    optional int32 wSign = 14;
+    optional int64 nTime = 15;
+    optional int32 menuRoleID = 16;
+    optional int32 newEmailNum = 17;
+    optional int32 expand = 18;
+    optional .PBClient.VigorInfo vigor = 19;
+    repeated .PBClient.LevelInfo levels = 20;
+    repeated .PBClient.GoodsItem goods = 21;
+    repeated .PBClient.HeroInfo heros = 22;
+    repeated .PBClient.LotteryInfo lotterys = 23;
+    repeated .PBClient.ArmorInfo armors = 24;
+    repeated .PBClient.EquipInfo equips = 25;
+    repeated .PBClient.ShopInfo shops = 26;
+    optional int32 dayScore = 27;
+    optional int32 weekScore = 28;
+    optional int32 monthScore = 29;
+    repeated .PBClient.Statistic glory = 30;
+    repeated .PBClient.Statistic day = 31;
+    repeated .PBClient.Statistic week = 32;
+    repeated .PBClient.Statistic month = 33;
+    repeated .PBClient.TaskInfo task = 34;
+    repeated int32 dayReward = 35;
+    repeated int32 weekReward = 36;
+    repeated int32 monthReward = 37;
+    repeated int32 scrollBox = 38;
+    optional string chatAddr = 39;
+    optional int64 monthCardBuyTime = 40;
+    optional int64 monthCardRemaining = 41;
+    optional int32 headFrame = 42;
+    optional string signature = 43;
+    repeated .PBClient.TowerInfo tower = 44;
+    repeated int32 guide = 45;
+    repeated int32 tutorial = 46;
+    optional string mSignTime = 47;
+    optional string wSignTime = 48;
+    optional int64 bigMonthCardBuyTime = 49;
+    optional int32 bigMonthCardVersion = 50;
+    repeated .PBClient.MarqueeItem marquee = 51;
+    repeated int32 manual = 52;
+    repeated .PBClient.HomeInfo home = 53;
+    optional int32 newFriendNum = 54;
+    optional int32 homeRule = 55;
+    repeated .PBClient.TeamInfo TeamInfo = 56;
+    repeated .PBClient.ExpeditionInfo expeditionInfos = 57;
+    repeated .PBClient.ShopInfo buyShops = 58;
+    repeated .PBClient.ActivityItem events = 59;
+    optional bool summerAward = 60;
+    repeated .PBClient.LevelInfo activity = 61;
+    repeated int32 activityPos = 62;
+    optional int32 supportNum = 63;
+    repeated int32 unGetEmail = 64;
+    repeated int32 getEmail = 65;
+    optional string birthday = 66;
+    optional int64 amendBirthday = 67;
+    repeated int32 skin = 68;
+    optional int64 calmTime = 69;
+    repeated .PBClient.Donate donate = 70;
+    optional int64 fundCardBuyTime = 71;
+    optional int32 fundCardVersion = 72;
+    repeated .PBClient.TimeInfo timeInfo = 73;
+    repeated .PBClient.LimitSignUnit limitSign = 74;
+    repeated .PBClient.SEquipInfo SEquips = 75;
+    repeated .PBClient.PayPackInfo PayPackInfoS = 76;
+    optional int32 weekCopyNum = 77;
+    optional .PBClient.Regression regression = 78;
+    repeated .PBClient.LightDarkFreeTime LightDarkFreeTime = 79;
+    optional bool mSignFlag = 80;
+    repeated .PBClient.ClientVerifyNTF.RecruitIndex recruitIndex = 81;
+    repeated .PBClient.LimitGoodsItem limitGoods = 82;
+    repeated .PBClient.PayCard cards = 83;
+    optional int32 weekCopyNumTotal = 85;
+}
+
+message LimitGoodsItem {
+    required int32 goodsType = 1;
+    required int32 goodsID = 2;
+    required int32 goodsNum = 3;
+    required int64 ETime = 4;
+}
+
+message ClientVersionInfo {
+    required int32 errNo = 1;
+    optional string updateAddr = 2;
+    optional string cVersion = 3;
+    optional string sVersion = 4;
+}
+
+message ClientRegisterResult {
+    required int32 errNo = 1;
+}
+
+message ClientDeedStatisticsReq {
+    message Info {
+        required int32 id = 1;
+        required int32 count = 2;
+    }
+    repeated .PBClient.ClientDeedStatisticsReq.Info infos = 1;
+}
+
+message ClientLoginResult {
+    required int32 errNo = 1;
+    optional int32 userID = 2;
+    optional string token = 3;
+    optional string addrGate = 4;
+    optional int32 noticeVersion = 5;
+    optional string account = 6;
+    optional string password = 7;
+    optional string errMsg = 8;
+    optional string sdkInfo = 9;
+}
+
+message ClientResetResult {
+    required int32 errNo = 1;
+    optional string nPassword = 2;
+}
+
+message ClientPVEBattleREQ {
+    required int32 levelID = 1;
+    repeated .PBClient.FighterBase team = 2;
+}
+
+message ClientPVEBattleACK {
+    required int32 errNo = 1;
+}
+
+message ClientPVEBattleNTF {
+    message Status {
+        required int32 id = 1;
+        required int32 time = 2;
+    }
+    message Target {
+        required int32 pos = 1;
+        required int32 damage = 2;
+        repeated .PBClient.ClientPVEBattleNTF.Status addStatus = 3;
+        repeated .PBClient.ClientPVEBattleNTF.Status changeStatus = 4;
+    }
+    message Frame {
+        required int32 actionPos = 1;
+        required int32 actionCamp = 2;
+        required int32 actionType = 3;
+        required int32 targetCamp = 4;
+        repeated .PBClient.ClientPVEBattleNTF.Target targetData = 5;
+    }
+    message Video {
+        repeated .PBClient.ClientPVEBattleNTF.Frame frame = 1;
+    }
+    repeated .PBClient.ClientPVEBattleNTF.Video video = 1;
+}
+
+message ClientLevelInfoREQ {
+    required int32 type = 1;
+}
+
+message ClientLevelInfoACK {
+    required int32 errNo = 1;
+}
+
+message ClientLevelInfoNTF {
+    message item {
+        required int32 levelId = 1;
+        required int32 nowHp = 2;
+        required int32 totalHp = 3;
+    }
+    repeated .PBClient.LevelInfo level = 1;
+    repeated int32 scrollBox = 2;
+    repeated .PBClient.TowerInfo tower = 3;
+    repeated int32 guide = 4;
+    repeated .PBClient.ClientLevelInfoNTF.item hp = 5;
+    repeated .PBClient.LevelInfo activity = 6;
+}
+
+message ClientSignInREQ {
+    required int32 type = 1;
+    required int32 date = 2;
+}
+
+message ClientSignInACK {
+    required int32 errNo = 1;
+}
+
+message ClientSignInNTF {
+    message Goods {
+        optional .PBClient.HeroInfo hero = 1;
+        repeated .PBClient.GoodsItem goods = 2;
+    }
+    repeated .PBClient.ClientSignInNTF.Goods goods = 1;
+    repeated .PBClient.Statistic glory = 2;
+    repeated .PBClient.Statistic day = 3;
+    repeated .PBClient.Statistic week = 4;
+    repeated .PBClient.Statistic month = 5;
+    required int32 type = 6;
+    optional int32 mSign = 7;
+    optional .PBClient.VigorInfo vigor = 8;
+}
+
+message ClientRecruitREQ {
+    required int32 recruitID = 1;
+    required int32 type = 2;
+    required int32 count = 3;
+    required int32 target = 4;
+    optional int32 channel = 5;
+    required int32 clientRecruitIndex = 6;
+}
+
+message ClientRecruitACK {
+    required int32 errNo = 1;
+}
+
+message ClientRecruitNTF {
+    message Hero {
+        optional .PBClient.HeroInfo hero = 1;
+        repeated .PBClient.GoodsItem goods = 2;
+    }
+    repeated .PBClient.ClientRecruitNTF.Hero heros = 1;
+    repeated .PBClient.GoodsItem cost = 2;
+    required int32 up = 3;
+    required int32 count = 4;
+    repeated .PBClient.Statistic glory = 5;
+    repeated .PBClient.Statistic day = 6;
+    repeated .PBClient.Statistic week = 7;
+    repeated .PBClient.Statistic month = 8;
+    required int32 recruitId = 9;
+    repeated .PBClient.GoodsItem goods = 10;
+    required int32 recruitIndex = 11;
+}
+
+message ClientRecruitRepeatREQ {
+    optional string rev = 1;
+}
+
+message ClientRecruitRepeatACK {
+    required int32 errNo = 1;
+    optional .PBClient.ClientRecruitNTF ntf = 2;
+}
+
+message ClientJoinClubChatREQ {
+    optional string rev = 1;
+}
+
+message ClientJoinClubChatACK {
+    required int32 errNo = 1;
+}
+
+message ClientNewRecruitREQ {
+    required int32 recruitID = 1;
+    required int32 type = 2;
+    required int32 count = 3;
+    required int32 target = 4;
+}
+
+message ClientNewRecruitACK {
+    required int32 errNo = 1;
+}
+
+message ClientNewRecruitNTF {
+    message Hero {
+        optional .PBClient.HeroInfo hero = 1;
+        repeated .PBClient.GoodsItem goods = 2;
+    }
+    repeated .PBClient.ClientNewRecruitNTF.Hero heros = 1;
+    repeated .PBClient.GoodsItem cost = 2;
+}
+
+message ClientNewRecruitGetREQ {
+    optional int32 progress = 1;
+}
+
+message ClientNewRecruitGetACK {
+    required int32 errNo = 1;
+}
+
+message ClientNewRecruitGetNTF {
+    message Hero {
+        optional .PBClient.HeroInfo hero = 1;
+        repeated .PBClient.GoodsItem goods = 2;
+    }
+    repeated .PBClient.ClientNewRecruitGetNTF.Hero heros = 1;
+    repeated .PBClient.GoodsItem cost = 2;
+    required int32 up = 3;
+    required int32 count = 4;
+    repeated .PBClient.Statistic glory = 5;
+    repeated .PBClient.Statistic day = 6;
+    repeated .PBClient.Statistic week = 7;
+    repeated .PBClient.Statistic month = 8;
+    optional int32 progress = 9;
+}
+
+message ClientTaskPerformREQ {
+    required int32 taskType = 1;
+    required int32 taskID = 2;
+    optional int32 subType = 3;
+}
+
+message ClientTaskPerformACK {
+    required int32 errNo = 1;
+}
+
+message ClientTaskPerformNTF {
+    message Events {
+        required int32 id = 1;
+        required int32 score = 2;
+    }
+    required int32 taskType = 1;
+    repeated int32 taskID = 2;
+    repeated .PBClient.GoodsItem reward = 3;
+    repeated .PBClient.GoodsItem medal = 4;
+    optional int32 dayScore = 5;
+    optional int32 weekScore = 6;
+    optional int32 monthScore = 7;
+    repeated .PBClient.Statistic glory = 8;
+    repeated .PBClient.Statistic day = 9;
+    repeated .PBClient.Statistic week = 10;
+    repeated .PBClient.Statistic month = 11;
+    repeated .PBClient.ClientTaskPerformNTF.Events events = 12;
+}
+
+message ClientHeroStarREQ {
+    required int32 heroID = 1;
+    required int32 heroStar = 2;
+}
+
+message ClientHeroStarACK {
+    required int32 errNo = 1;
+}
+
+message ClientHeroStarNTF {
+    repeated .PBClient.GoodsItem cost = 1;
+    required .PBClient.HeroInfo info = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+}
+
+message ClientHeroLevelUPREQ {
+    required int32 heroID = 1;
+    repeated .PBClient.GoodsItem cost = 2;
+}
+
+message ClientHeroLevelUPACK {
+    required int32 errNo = 1;
+}
+
+message ClientHeroLevelUPNTF {
+    repeated .PBClient.GoodsItem cost = 1;
+    required .PBClient.HeroInfo info = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+}
+
+message ClientHeroFavorUPREQ {
+    required int32 heroID = 1;
+    repeated .PBClient.GoodsItem cost = 2;
+}
+
+message ClientHeroFavorUPACK {
+    required int32 errNo = 1;
+}
+
+message ClientHeroFavorUPNTF {
+    repeated .PBClient.GoodsItem cost = 1;
+    required .PBClient.HeroInfo info = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+}
+
+message ClientHeroDataREQ {
+    optional string rev = 1;
+}
+
+message ClientHeroDataACK {
+    required int32 errNo = 1;
+}
+
+message ClientHeroDataNTF {
+    repeated .PBClient.HeroInfo info = 1;
+}
+
+message ClientHeroSkillUPREQ {
+    required int32 heroID = 1;
+    required int32 heroSkill = 2;
+    required int32 heroTargetSkill = 3;
+}
+
+message ClientHeroSkillUPACK {
+    required int32 errNo = 1;
+}
+
+message ClientHeroSkillUPNTF {
+    repeated .PBClient.GoodsItem cost = 1;
+    required .PBClient.HeroInfo info = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+}
+
+message ClientArmorMakeREQ {
+    required .PBClient.GoodsItem cost = 1;
+}
+
+message ClientArmorMakeACK {
+    required int32 errNo = 1;
+}
+
+message ClientArmorMakeNTF {
+    repeated .PBClient.GoodsItem cost = 1;
+    repeated .PBClient.ArmorInfo armor = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+}
+
+message ClientArmorUpGradeREQ {
+    repeated .PBClient.GoodsItem cost = 1;
+    required .PBClient.GoodsItem target = 2;
+}
+
+message ClientArmorUpGradeACK {
+    required int32 errNo = 1;
+}
+
+message ClientArmorUpGradeNTF {
+    repeated .PBClient.GoodsItem cost = 1;
+    required .PBClient.ArmorInfo target = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+}
+
+message Video {
+    message AddSkillData {
+        required uint32 gameIDTime = 1;
+        required int32 skillID = 2;
+    }
+    message DelSkill {
+        required int32 type = 1;
+        required int32 num = 2;
+    }
+    message DelSkillID {
+        required int32 skillID = 1;
+        required int32 skillTime = 2;
+        repeated .PBClient.Video.DelSkill delSkillData = 3;
+    }
+    required uint32 gameActionSkillIDType = 1;
+    required int32 skillNum = 2;
+    optional .PBClient.Video.AddSkillData skillData = 3;
+    optional .PBClient.Video.DelSkillID delSkillID = 4;
+}
+
+message VideoList {
+    repeated .PBClient.Video video = 1;
+}
+
+message ClientSetLevelStarREQ {
+    message FighterPoint {
+        required int32 index = 1;
+        required int32 roleID = 2;
+        required int32 order = 3;
+    }
+    message friendPoint {
+        required int32 index = 1;
+        required int32 roleID = 2;
+        required int32 userID = 3;
+        required int32 order = 4;
+    }
+    required int32 levelID = 1;
+    required int32 teamID = 2;
+    repeated .PBClient.ClientSetLevelStarREQ.FighterPoint heroID = 3;
+    optional .PBClient.ClientSetLevelStarREQ.friendPoint friendSupport = 4;
+}
+
+message ClientSetLevelStarACK {
+    required int32 errNo = 1;
+}
+
+message ClientSetLevelStarNTF {
+    message Hero {
+        required int32 heroID = 1;
+        required int32 heroLevel = 2;
+        required int32 heroMaxLevel = 3;
+        required int32 heroExp = 4;
+    }
+    required int32 levelID = 1;
+    required int32 levelStar = 2;
+    required int32 userLevel = 3;
+    required int32 userExp = 4;
+    required .PBClient.VigorInfo vigor = 5;
+    repeated .PBClient.GoodsItem cost = 6;
+    repeated .PBClient.GoodsItem reward = 7;
+    repeated .PBClient.ClientSetLevelStarNTF.Hero heroInfos = 8;
+    repeated .PBClient.Statistic glory = 9;
+    repeated .PBClient.Statistic day = 10;
+    repeated .PBClient.Statistic week = 11;
+    repeated .PBClient.Statistic month = 12;
+    required .PBClient.BattleVideos video = 13;
+    repeated .PBClient.FighterBase point = 14;
+    optional int32 percent = 15;
+    repeated int32 activityPos = 16;
+}
+
+message ClientSetLevelStarExREQ {
+    message FighterPoint {
+        required int32 index = 1;
+        required int32 roleID = 2;
+        required int32 order = 3;
+    }
+    message friendPoint {
+        required int32 index = 1;
+        required int32 roleID = 2;
+        required int32 userID = 3;
+        required int32 order = 4;
+    }
+    required int32 levelID = 1;
+    required int32 teamID = 2;
+    repeated .PBClient.ClientSetLevelStarExREQ.FighterPoint heroID = 3;
+    optional .PBClient.ClientSetLevelStarExREQ.friendPoint friendSupport = 4;
+}
+
+message ClientSetLevelStarExACK {
+    required int32 errNo = 1;
+}
+
+message ClientSetLevelStarExNTF {
+    required int32 levelID = 1;
+    required .PBClient.BattleVideos video = 2;
+}
+
+message ClientTextBattleREQ {
+    repeated .PBClient.FighterAttr attacker = 1;
+    repeated .PBClient.FighterAttr defender = 2;
+    required int32 monster = 3;
+}
+
+message ClientTextBattleACK {
+    required int32 errNo = 1;
+}
+
+message ClientTextBattleNTF {
+    required int32 levelStar = 1;
+    repeated .PBClient.VideoList video = 2;
+}
+
+message ClientTextBattleAttrREQ {
+    message Attr {
+        required int32 maxHP = 1;
+        required int32 nowHP = 2;
+        required int32 shield = 3;
+        required int32 attack = 4;
+        required int32 defend = 5;
+        required int32 skillDefend = 6;
+        required int32 dodge = 7;
+        required int32 dodgeDefend = 8;
+        required int32 critical = 9;
+        required int32 criticalDamage = 10;
+        required .PBClient.FighterAttr attacker = 11;
+    }
+    repeated .PBClient.ClientTextBattleAttrREQ.Attr attacker = 1;
+    repeated .PBClient.ClientTextBattleAttrREQ.Attr defender = 2;
+    required int32 monster = 3;
+}
+
+message ClientTextBattleAttrACK {
+    required int32 errNo = 1;
+}
+
+message ClientTextBattleAttrNTF {
+    required int32 levelStar = 1;
+    repeated .PBClient.VideoList video = 2;
+}
+
+message ClientSweepLevelStarREQ {
+    required int32 levelID = 1;
+    required int32 frequency = 2;
+}
+
+message ClientSweepLevelStarACK {
+    required int32 errNo = 1;
+}
+
+message ClientSweepLevelStarNTF {
+    required int32 levelID = 1;
+    required int32 userLevel = 2;
+    required int32 userExp = 3;
+    required .PBClient.VigorInfo vigor = 4;
+    repeated .PBClient.GoodsItem cost = 5;
+    repeated .PBClient.GoodsItem reward = 6;
+    repeated .PBClient.Statistic glory = 8;
+    repeated .PBClient.Statistic day = 9;
+    repeated .PBClient.Statistic week = 10;
+    repeated .PBClient.Statistic month = 11;
+    required int32 weekCopyNum = 12;
+    required int32 weekCopyNumTotal = 14;
+}
+
+message ClientArmorUpExpREQ {
+    repeated .PBClient.GoodsItem cost = 1;
+    required .PBClient.GoodsItem target = 2;
+}
+
+message ClientArmorUpExpACK {
+    required int32 errNo = 1;
+}
+
+message ClientArmorUpExpNTF {
+    repeated .PBClient.GoodsItem cost = 1;
+    required .PBClient.ArmorInfo target = 2;
+    required int32 expTime = 3;
+    repeated .PBClient.Statistic glory = 4;
+    repeated .PBClient.Statistic day = 5;
+    repeated .PBClient.Statistic week = 6;
+    repeated .PBClient.Statistic month = 7;
+}
+
+message ClientArmorExploitREQ {
+    repeated .PBClient.GoodsItem cost = 1;
+    required .PBClient.GoodsItem target = 2;
+}
+
+message ClientArmorExploitACK {
+    required int32 errNo = 1;
+}
+
+message ClientArmorExploitNTF {
+    repeated .PBClient.GoodsItem cost = 1;
+    required .PBClient.ArmorInfo target = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+}
+
+message ClientDecomposeREQ {
+    repeated .PBClient.GoodsItem target = 1;
+}
+
+message ClientDecomposeACK {
+    required int32 errNo = 1;
+}
+
+message ClientDecomposeNTF {
+    repeated .PBClient.GoodsItem cost = 1;
+    repeated .PBClient.GoodsItem obtain = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+}
+
+message ClientChangeLockREQ {
+    repeated .PBClient.GoodsItem target = 1;
+    required int32 status = 2;
+}
+
+message ClientChangeLockACK {
+    required int32 errNo = 1;
+}
+
+message ClientChangeLockNTF {
+    repeated .PBClient.ArmorInfo target = 1;
+}
+
+message ClientEquipDataREQ {
+    optional string rev = 1;
+}
+
+message ClientEquipDataACK {
+    required int32 errNo = 1;
+}
+
+message ClientEquipDataNTF {
+    repeated .PBClient.EquipInfo equip = 1;
+}
+
+message ClientUseGoodsREQ {
+    required .PBClient.GoodsItem goods = 1;
+}
+
+message ClientUseGoodsACK {
+    required int32 errNo = 1;
+}
+
+message ClientUseGoodsNTF {
+    required .PBClient.GoodsItem cost = 1;
+    required .PBClient.VigorInfo vigor = 2;
+    repeated .PBClient.GoodsItem goods = 3;
+    repeated .PBClient.Statistic glory = 4;
+    repeated .PBClient.Statistic day = 5;
+    repeated .PBClient.Statistic week = 6;
+    repeated .PBClient.Statistic month = 7;
+    repeated .PBClient.EquipInfo equip = 8;
+}
+
+message ClientUseGoodsChooseREQ {
+    required .PBClient.GoodsItem goods = 1;
+    required .PBClient.GoodsItem target = 2;
+}
+
+message ClientUseGoodsChooseACK {
+    required int32 errNo = 1;
+}
+
+message ClientUseGoodsChooseNTF {
+    message Hero {
+        optional .PBClient.HeroInfo hero = 1;
+        repeated .PBClient.GoodsItem goods = 2;
+    }
+    required .PBClient.GoodsItem cost = 1;
+    required .PBClient.VigorInfo vigor = 2;
+    repeated .PBClient.GoodsItem goods = 3;
+    repeated .PBClient.ClientUseGoodsChooseNTF.Hero heros = 4;
+    repeated .PBClient.EquipInfo equip = 5;
+    repeated .PBClient.Statistic glory = 6;
+    repeated .PBClient.Statistic day = 7;
+    repeated .PBClient.Statistic week = 8;
+    repeated .PBClient.Statistic month = 9;
+    repeated .PBClient.ArmorInfo armor = 10;
+}
+
+message ClientHeroAwakenREQ {
+    required int32 heroID = 1;
+}
+
+message ClientHeroAwakenACK {
+    required int32 errNo = 1;
+}
+
+message ClientHeroAwakenNTF {
+    repeated .PBClient.GoodsItem cost = 1;
+    required .PBClient.HeroInfo info = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+}
+
+message ArmorWearInfo {
+    required int32 heroID = 1;
+    required int32 armorID = 2;
+    required int32 armorSolt = 3;
+    optional int32 oldHeroID = 4;
+    optional int32 oldSlot = 5;
+    required int32 armorGroup = 6;
+}
+
+message ClientHeroChangeArmorREQ {
+    repeated .PBClient.ArmorWearInfo data = 1;
+}
+
+message ClientHeroChangeArmorACK {
+    required int32 errNo = 1;
+}
+
+message ClientHeroChangeArmorNTF {
+    repeated .PBClient.ArmorWearInfo data = 1;
+}
+
+message ClientEquipUPREQ {
+    required int32 equipID = 1;
+    required int32 equipLevel = 2;
+    required int32 targetLevel = 3;
+}
+
+message ClientEquipUPACK {
+    required int32 errNo = 1;
+}
+
+message ClientEquipUPNTF {
+    repeated .PBClient.GoodsItem cost = 1;
+    required int32 equipID = 2;
+    required int32 equipLevel = 3;
+    repeated .PBClient.Statistic glory = 4;
+    repeated .PBClient.Statistic day = 5;
+    repeated .PBClient.Statistic week = 6;
+    repeated .PBClient.Statistic month = 7;
+}
+
+message ClientEquipSupplyREQ {
+    required int32 recruitID = 1;
+    required int32 type = 2;
+    required int32 count = 3;
+    required int32 clientRecruitIndex = 4;
+}
+
+message ClientEquipSupplyACK {
+    required int32 errNo = 1;
+}
+
+message ClientEquipSupplyNTF {
+    message Equip {
+        optional .PBClient.EquipInfo equip = 1;
+        repeated .PBClient.GoodsItem goods = 2;
+    }
+    repeated .PBClient.ClientEquipSupplyNTF.Equip equips = 1;
+    repeated .PBClient.GoodsItem cost = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+    required int32 recruitIndex = 7;
+}
+
+message ClientEmailDataREQ {
+    optional string rev = 1;
+}
+
+message ClientEmailDataACK {
+    required int32 errNo = 1;
+}
+
+message ClientEmailDataNTF {
+    repeated .PBClient.EmailInfo email = 1;
+    repeated int32 unGetEmail = 2;
+    repeated int32 getEmail = 3;
+}
+
+message ClientEmailGoodsREQ {
+    required uint64 emailID = 1;
+    optional int32 isBirthday = 2;
+}
+
+message ClientEmailGoodsACK {
+    required int32 errNo = 1;
+}
+
+message ClientEmailGoodsNTF {
+    message MonthCard {
+        required int64 buyTime = 1;
+        required int64 remaining = 2;
+    }
+    message BigMonthCard {
+        required int64 buyTime = 1;
+        required int32 version = 2;
+    }
+    required uint64 emailID = 1;
+    repeated .PBClient.GoodsItem goods = 2;
+    optional int32 isBirthday = 3;
+    optional .PBClient.VigorInfo vigor = 4;
+    optional .PBClient.ClientEmailGoodsNTF.MonthCard card = 5;
+    optional .PBClient.ClientEmailGoodsNTF.BigMonthCard bigCard = 6;
+    repeated .PBClient.ShopInfo shops = 7;
+    repeated .PBClient.LimitGoodsItem limitGoods = 8;
+    repeated .PBClient.PayCard cards = 9;
+}
+
+message ClientEmailDeleteREQ {
+    required uint64 emailID = 1;
+}
+
+message ClientEmailDeleteACK {
+    required int32 errNo = 1;
+}
+
+message ClientEmailDeleteNTF {
+    required uint64 emailID = 1;
+}
+
+message ClientEmailGoodsAllREQ {
+    optional string rev = 1;
+}
+
+message ClientEmailGoodsAllACK {
+    required int32 errNo = 1;
+}
+
+message ClientEmailGoodsAllNTF {
+    message MonthCard {
+        required int64 buyTime = 1;
+        required int64 remaining = 2;
+    }
+    message BigMonthCard {
+        required int64 buyTime = 1;
+        required int32 version = 2;
+    }
+    repeated uint64 emailID = 1;
+    repeated .PBClient.GoodsItem goods = 2;
+    optional .PBClient.VigorInfo vigor = 3;
+    optional .PBClient.ClientEmailGoodsAllNTF.MonthCard card = 4;
+    optional .PBClient.ClientEmailGoodsAllNTF.BigMonthCard bigCard = 5;
+    repeated .PBClient.ShopInfo shops = 6;
+    repeated .PBClient.LimitGoodsItem limitGoods = 7;
+    repeated .PBClient.PayCard cards = 8;
+}
+
+message ClientEmailDeleteAllREQ {
+    optional string rev = 1;
+}
+
+message ClientEmailDeleteAllACK {
+    required int32 errNo = 1;
+}
+
+message ClientEmailDeleteAllNTF {
+    repeated uint64 emailID = 1;
+}
+
+message ClientBuyGoodsREQ {
+    required int32 goodsID = 1;
+    required int32 buyNum = 2;
+    optional int32 channel = 3;
+}
+
+message ClientBuyGoodsACK {
+    required int32 errNo = 1;
+}
+
+message ClientBuyGoodsNTF {
+    message MonthCard {
+        required int64 buyTime = 1;
+        required int64 remaining = 2;
+    }
+    message FundCard {
+        required int64 buyTime = 1;
+        required int32 version = 2;
+    }
+    repeated .PBClient.GoodsItem cost = 1;
+    repeated .PBClient.GoodsItem goods = 2;
+    optional .PBClient.ClientBuyGoodsNTF.MonthCard card = 3;
+    repeated .PBClient.Statistic glory = 4;
+    repeated .PBClient.Statistic day = 5;
+    repeated .PBClient.Statistic week = 6;
+    repeated .PBClient.Statistic month = 7;
+    optional .PBClient.ClientBuyGoodsNTF.FundCard fundCard = 8;
+}
+
+message ClientExpandREQ {
+    required int32 expand = 1;
+}
+
+message ClientExpandACK {
+    required int32 errNo = 1;
+}
+
+message ClientExpandNTF {
+    required int32 expand = 1;
+    repeated .PBClient.GoodsItem cost = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+}
+
+message ClientChooseMenuRoleREQ {
+    required int32 roleID = 1;
+}
+
+message ClientChooseMenuRoleACK {
+    required int32 errNo = 1;
+}
+
+message ClientChooseMenuRoleNTF {
+    required int32 roleID = 1;
+}
+
+message ClientChooseHomeRoleREQ {
+    required int32 roleID = 1;
+}
+
+message ClientChooseHomeRoleACK {
+    required int32 errNo = 1;
+}
+
+message ClientChooseHomeRoleNTF {
+    required int32 roleID = 1;
+}
+
+message ClientChooseNikeREQ {
+    required string nike = 1;
+}
+
+message ClientChooseNikeACK {
+    required int32 errNo = 1;
+}
+
+message ClientChooseNikeNTF {
+    required string nike = 1;
+}
+
+message ClientEmailLookREQ {
+    repeated uint64 emailID = 1;
+}
+
+message ClientEmailLookACK {
+    required int32 errNo = 1;
+}
+
+message ClientEmailLookNTF {
+    repeated uint64 emailID = 1;
+}
+
+message ClientTaskGetREQ {
+    optional string rev = 1;
+}
+
+message ClientTaskGetACK {
+    required int32 errNo = 1;
+}
+
+message ClientTaskGetNTF {
+    repeated .PBClient.Statistic glory = 1;
+    repeated .PBClient.Statistic day = 2;
+    repeated .PBClient.Statistic week = 3;
+    repeated .PBClient.Statistic month = 4;
+    required int32 dayScore = 5;
+    required int32 weekScore = 6;
+    required int32 monthScore = 7;
+    repeated .PBClient.TaskInfo task = 8;
+    repeated int32 dayReward = 9;
+    repeated int32 weekReward = 10;
+    repeated int32 monthReward = 11;
+}
+
+message ClientSaveProgressREQ {
+    required int32 progress = 1;
+}
+
+message ClientSaveProgressACK {
+    required int32 errNo = 1;
+}
+
+message ClientSaveProgressNTF {
+    required int32 progress = 1;
+    required int32 email = 2;
+    repeated .PBClient.GoodsItem goods = 3;
+}
+
+message ClientGetManualREQ {
+    optional string rev = 1;
+}
+
+message ClientGetManualACK {
+    required int32 errNo = 1;
+}
+
+message ClientGetManualNTF {
+    repeated int32 manualID = 1;
+}
+
+message ClientWriteManualREQ {
+    repeated int32 manualID = 1;
+}
+
+message ClientWriteManualACK {
+    required int32 errNo = 1;
+}
+
+message ClientWriteManualNTF {
+    repeated int32 manualID = 1;
+    repeated .PBClient.GoodsItem goods = 2;
+    repeated .PBClient.GoodsItem medal = 3;
+}
+
+message ClientGetScoreRewardREQ {
+    required int32 scoreID = 1;
+}
+
+message ClientGetScoreRewardACK {
+    required int32 errNo = 1;
+}
+
+message ClientGetScoreRewardNTF {
+    required int32 scoreID = 1;
+    repeated .PBClient.GoodsItem goods = 2;
+    required int32 exp = 3;
+    required int32 level = 4;
+    required .PBClient.VigorInfo vigor = 5;
+}
+
+message ClientJoinChatREQ {
+    required int32 channel = 1;
+    required string token = 2;
+}
+
+message ClientJoinChatACK {
+    required int32 errNo = 1;
+}
+
+message ClientJoinChatNTF {
+    required int32 channel = 1;
+}
+
+message ClientChatREQ {
+    required string text = 1;
+    required string hand = 2;
+    required int32 level = 3;
+}
+
+message ClientChatACK {
+    required int32 errNo = 1;
+}
+
+message ClientChatNTF {
+    required string text = 1;
+    required int32 userid = 2;
+    required string hand = 3;
+    required int32 level = 4;
+}
+
+message ClientClubChatREQ {
+    required string text = 1;
+}
+
+message ClientClubChatACK {
+    required int32 errNo = 1;
+}
+
+message ClientClubChatNTF {
+    required string text = 1;
+    required int32 userid = 2;
+    required string name = 3;
+    required int64 time = 4;
+    required int32 hand = 5;
+    required int32 handFrame = 6;
+    required int32 job = 7;
+}
+
+message ClientTeamDataREQ {
+    required int32 index = 1;
+}
+
+message ClientTeamDataACK {
+    required int32 errNo = 1;
+}
+
+message ClientTeamDataNTF {
+    repeated .PBClient.TeamInfo data = 1;
+}
+
+message ClientTeamSaveREQ {
+    repeated .PBClient.TeamInfo data = 1;
+}
+
+message ClientTeamSaveACK {
+    required int32 errNo = 1;
+}
+
+message ClientTeamSaveNTF {
+    repeated .PBClient.TeamInfo data = 1;
+}
+
+message ClientChatAddrREQ {
+    optional string rev = 1;
+}
+
+message ClientChatAddrACK {
+    required int32 errNo = 1;
+}
+
+message ClientChatAddrNTF {
+    required string addr = 1;
+}
+
+message ClientGetScrollBoxREQ {
+    repeated int32 boxID = 1;
+}
+
+message ClientGetScrollBoxACK {
+    required int32 errNo = 1;
+}
+
+message ClientGetScrollBoxNTF {
+    repeated int32 boxID = 1;
+    repeated .PBClient.GoodsItem goods = 2;
+}
+
+message ClientBossBattleREQ {
+    message friendPoint {
+        required int32 index = 1;
+        required int32 roleID = 2;
+        required int32 userID = 3;
+        required int32 order = 4;
+    }
+    required int32 teamID = 1;
+    required int64 key = 2;
+    optional .PBClient.ClientBossBattleREQ.friendPoint friendSupport = 3;
+}
+
+message ClientBossBattleACK {
+    required int32 errNo = 1;
+}
+
+message ClientBossBattleNTF {
+    required int32 score = 1;
+    required int32 count = 2;
+    required int32 maxScore = 3;
+    required int32 result = 4;
+    repeated .PBClient.Statistic glory = 5;
+    repeated .PBClient.Statistic day = 6;
+    repeated .PBClient.Statistic week = 7;
+    repeated .PBClient.Statistic month = 8;
+    required .PBClient.BattleVideos video = 9;
+    repeated .PBClient.GoodsItem reward = 10;
+    required int32 toDayScore = 11;
+    repeated .PBClient.todayScoreSlice array = 12;
+    required int32 TotalScore = 13;
+    required int32 roundScore = 14;
+    required int32 killScore = 15;
+    required int32 damageScore = 16;
+    repeated .PBClient.GoodsItem goods = 17;
+}
+
+message ClientBossBattleTextREQ {
+    required int32 teamID = 1;
+    required int32 bossID = 2;
+}
+
+message ClientBossBattleTextACK {
+    required int32 errNo = 1;
+}
+
+message ClientBossBattleTextNTF {
+    required int32 score = 1;
+    required int32 roundScore = 2;
+    required int32 killScore = 3;
+    required int32 damageScore = 4;
+    required .PBClient.BattleVideos video = 5;
+}
+
+message ClientBossDataREQ {
+    optional string rev = 1;
+}
+
+message ClientEventBossDataREQ {
+    required int32 bossID = 1;
+}
+
+message ClientBossDataACK {
+    required int32 errNo = 1;
+}
+
+message todayScoreSlice {
+    required int32 index = 1;
+    required int32 score = 2;
+}
+
+message ClientBossDataNTF {
+    message MaxScore {
+        required int32 bossID = 1;
+        required int32 maxScore = 2;
+    }
+    required int64 hp = 1;
+    required int64 subKey = 2;
+    required int32 nowRank = 3;
+    repeated .PBClient.GoodsItem goods = 4;
+    required int32 rewardRank = 5;
+    required int32 isGetReward = 6;
+    repeated .PBClient.Ranknfo rankInfo = 7;
+    required int32 score = 8;
+    required int32 count = 9;
+    required int32 bossID = 10;
+    repeated .PBClient.ClientBossDataNTF.MaxScore maxScores = 11;
+    repeated .PBClient.ClientBossDataNTF.MaxScore worldScores = 12;
+    required int32 todayScore = 13;
+    repeated .PBClient.todayScoreSlice array = 14;
+    required int32 totalScore = 15;
+}
+
+message ClientBossRankREQ {
+    required int32 pack = 1;
+}
+
+message ClientBossRankEventREQ {
+    required int32 bossID = 1;
+    required int32 pack = 2;
+}
+
+message ClientBossRankACK {
+    required int32 errNo = 1;
+}
+
+message ClientBossRankNTF {
+    required int32 nowPack = 1;
+    required int32 maxPack = 2;
+    repeated .PBClient.Ranknfo rankInfo = 3;
+}
+
+message ClientBossMultipleBattleREQ {
+    message friendPoint {
+        required int32 index = 1;
+        required int32 roleID = 2;
+        required int32 userID = 3;
+        required int32 order = 4;
+    }
+    required int32 teamID = 1;
+    required int64 key = 2;
+    optional .PBClient.ClientBossMultipleBattleREQ.friendPoint friendSupport = 3;
+}
+
+message ClientBossMultipleBattleACK {
+    required int32 errNo = 1;
+}
+
+message ClientBossMultipleBattleNTF {
+    required int32 score = 1;
+    required int32 result = 2;
+    required .PBClient.BattleVideos video = 3;
+}
+
+message ClientBossMultipleSettleNTF {
+    message WorldBossScore {
+        required int32 index = 1;
+        required int64 score = 2;
+    }
+    repeated .PBClient.ClientBossMultipleSettleNTF.WorldBossScore worldBossScore = 1;
+    required int32 totalScore = 2;
+    required int32 count = 3;
+    required int32 maxScore = 4;
+    repeated .PBClient.Statistic glory = 5;
+    repeated .PBClient.Statistic day = 6;
+    repeated .PBClient.Statistic week = 7;
+    repeated .PBClient.Statistic month = 8;
+    repeated .PBClient.GoodsItem reward = 9;
+    repeated .PBClient.GoodsItem goods = 10;
+}
+
+message ClientBossMultipleBattleTextREQ {
+    required int32 teamID = 1;
+    required int32 bossID = 2;
+}
+
+message ClientBossMultipleBattleTextACK {
+    required int32 errNo = 1;
+}
+
+message ClientBossMultipleBattleTextNTF {
+    required int32 score = 1;
+    required .PBClient.BattleVideos video = 2;
+}
+
+message ClientEventBossMultipleDataREQ {
+    required int32 activityID = 1;
+}
+
+message ClientBossMultipleDataACK {
+    required int32 errNo = 1;
+}
+
+message ClientBossMultipleDataNTF {
+    message BossInfo {
+        required int32 index = 1;
+        required int64 hp = 2;
+        required int64 subKey = 3;
+    }
+    message MaxScore {
+        required int32 bossID = 1;
+        required int32 maxScore = 2;
+    }
+    message ChallengeInfo {
+        required int32 bossID = 1;
+        required int32 index = 2;
+        repeated int32 lockRoleID = 3;
+    }
+    repeated .PBClient.ClientBossMultipleDataNTF.BossInfo bossInfo = 1;
+    required int32 activityID = 2;
+    required int32 nowRank = 3;
+    repeated .PBClient.GoodsItem goods = 4;
+    required int32 rewardRank = 5;
+    required int32 isGetReward = 6;
+    repeated .PBClient.Ranknfo rankInfo = 7;
+    required int32 score = 8;
+    required int32 count = 9;
+    repeated .PBClient.ClientBossMultipleDataNTF.MaxScore maxScores = 10;
+    repeated .PBClient.ClientBossMultipleDataNTF.MaxScore worldScores = 11;
+    required int32 todayScore = 12;
+    required int32 totalScore = 13;
+    optional .PBClient.ClientBossMultipleDataNTF.ChallengeInfo challengeInfo = 14;
+}
+
+message ClientBossMultipleRankEventREQ {
+    required int32 activityID = 1;
+    required int32 pack = 2;
+}
+
+message ClientBossMultipleRankACK {
+    required int32 errNo = 1;
+}
+
+message ClientBossMultipleRankNTF {
+    required int32 nowPack = 1;
+    required int32 maxPack = 2;
+    repeated .PBClient.Ranknfo rankInfo = 3;
+}
+
+message ClientHighLadderDataREQ {
+    required int32 type = 1;
+}
+
+message ClientHighLadderDataACK {
+    required int32 errNo = 1;
+}
+
+message ClientHighLadderDataNTF {
+    message RecordInfo {
+        message Item {
+            required string name = 1;
+            required int64 time = 2;
+            required int64 score = 3;
+            required string token = 4;
+            required int32 win = 5;
+        }
+        required int32 winNum = 1;
+        required int32 losNum = 2;
+        repeated .PBClient.ClientHighLadderDataNTF.RecordInfo.Item info = 3;
+    }
+    required int32 score = 1;
+    required int32 rank = 2;
+    required int32 card = 3;
+    required int64 cardUTime = 4;
+    repeated .PBClient.FighterBase team = 5;
+    required .PBClient.ClientHighLadderDataNTF.RecordInfo attack = 6;
+    required .PBClient.ClientHighLadderDataNTF.RecordInfo defense = 7;
+    repeated int32 banRole = 8;
+    repeated int32 banNext = 9;
+    required int32 type = 10;
+    required int32 bCount = 11;
+    required int64 bTime = 12;
+    required int32 existBattleRecord = 13;
+    required int64 startTime = 14;
+    required int64 endTime = 15;
+    required int32 RankLevel = 16;
+    required int32 RankLevelPercent = 17;
+    required bool isSettle = 18;
+}
+
+message ClientHighLadderBattleREQ {
+    required int32 type = 1;
+}
+
+message ClientHighLadderBattleACK {
+    required int32 errNo = 1;
+}
+
+message ClientHighLadderBattleNTF {
+    required string token = 1;
+    required string name = 2;
+    required int32 score = 3;
+    required int32 rank = 4;
+    repeated .PBClient.FighterAttr team = 5;
+    required string selfName = 6;
+    required int32 selfScore = 7;
+    required int32 selfRank = 8;
+    repeated .PBClient.FighterAttr selfTeam = 9;
+    required int32 result = 10;
+    required int32 type = 11;
+    repeated .PBClient.VideoList video = 12;
+    repeated .PBClient.GoodsItem goods = 13;
+    required int32 aScore = 14;
+    required int32 aRank = 15;
+    required int32 dScore = 16;
+    required int32 dRank = 17;
+    repeated .PBClient.Statistic day = 18;
+    repeated .PBClient.Statistic week = 19;
+    repeated .PBClient.Statistic month = 20;
+    repeated .PBClient.Statistic glory = 21;
+}
+
+message ClientHighLadderBattleResultREQ {
+    required string token = 1;
+    required int32 result = 2;
+}
+
+message ClientHighLadderBattleResultACK {
+    required int32 errNo = 1;
+}
+
+message ClientHighLadderBattleResultNTF {
+    repeated .PBClient.GoodsItem goods = 1;
+    required int32 aScore = 2;
+    required int32 aRank = 3;
+    required int32 dScore = 4;
+    required int32 dRank = 5;
+    repeated .PBClient.Statistic day = 6;
+    repeated .PBClient.Statistic week = 7;
+    repeated .PBClient.Statistic month = 8;
+    repeated .PBClient.Statistic glory = 9;
+}
+
+message ClientHighLadderPlayBackREQ {
+    required string token = 1;
+}
+
+message ClientHighLadderPlayBackACK {
+    required int32 errNo = 1;
+}
+
+message ClientHighLadderPlayBackNTF {
+    required string dName = 1;
+    required int32 dScore = 2;
+    required int32 dRank = 3;
+    repeated .PBClient.FighterAttr dTeam = 4;
+    required string aName = 5;
+    required int32 aScore = 6;
+    required int32 aRank = 7;
+    repeated .PBClient.FighterAttr aTeam = 8;
+    required int64 seed = 9;
+    required int32 winScore = 10;
+    required int32 losScore = 11;
+    required int32 dRankN = 12;
+    required int32 aRankN = 13;
+    required int32 result = 14;
+}
+
+message ClientSetHeadREQ {
+    required int32 headID = 1;
+}
+
+message ClientSetHeadACK {
+    required int32 errNo = 1;
+}
+
+message ClientSetHeadNTF {
+    required int32 headID = 1;
+}
+
+message ClientSetHeadFrameREQ {
+    required int32 headFrameID = 1;
+}
+
+message ClientSetHeadFrameACK {
+    required int32 errNo = 1;
+}
+
+message ClientSetHeadFrameNTF {
+    required int32 headFrameID = 1;
+}
+
+message ClientSetSignatureREQ {
+    required string signature = 1;
+}
+
+message ClientSetSignatureACK {
+    required int32 errNo = 1;
+}
+
+message ClientSetSignatureNTF {
+    required string signature = 1;
+}
+
+message ClientSetTitleREQ {
+    required string titleID = 1;
+}
+
+message ClientSetTitleACK {
+    required int32 errNo = 1;
+}
+
+message ClientSetTitleNTF {
+    required string titleID = 1;
+}
+
+message ClientGetHighLadderBaseREQ {
+    optional string rev = 1;
+}
+
+message ClientGetHighLadderBaseACK {
+    required int32 errNo = 1;
+}
+
+message ClientGetHighLadderBaseNTF {
+    required .PBClient.HighLadderBase big = 1;
+    required .PBClient.HighLadderBase small = 2;
+}
+
+message ClientGetHighLadderRankREQ {
+    required int32 type = 1;
+    required int32 version = 2;
+    required int32 pack = 3;
+}
+
+message ClientGetHighLadderRankACK {
+    required int32 errNo = 1;
+}
+
+message ClientGetHighLadderRankNTF {
+    required int32 type = 1;
+    required int32 nowVersion = 2;
+    required int32 version = 3;
+    required int32 pack = 4;
+    required int32 maxPack = 5;
+    repeated .PBClient.Ranknfo info = 6;
+    optional .PBClient.Ranknfo lastRankFirst = 7;
+}
+
+message ClientGetTowerRewardREQ {
+    required int32 towerID = 1;
+    required int32 roundNum = 2;
+    required int32 dieNum = 3;
+    repeated .PBClient.FighterBase heroID = 4;
+}
+
+message ClientGetTowerRewardACK {
+    required int32 errNo = 1;
+}
+
+message ClientGetTowerRewardNTF {
+    optional .PBClient.TowerInfo info = 1;
+    repeated .PBClient.GoodsItem reward = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+    repeated .PBClient.VideoList video = 7;
+    required int32 result = 8;
+}
+
+message ClientTowerBattleREQ {
+    required int32 towerID = 1;
+    repeated .PBClient.FighterBase heroID = 2;
+}
+
+message ClientTowerBattleACK {
+    required int32 errNo = 1;
+}
+
+message ClientTowerBattleNTF {
+    required int32 levelID = 1;
+    required .PBClient.BattleVideos video = 2;
+    required int32 result = 3;
+}
+
+message ClientTowerRewardREQ {
+    required int32 status = 1;
+}
+
+message ClientTowerRewardACK {
+    required int32 errNo = 1;
+}
+
+message ClientTowerRewardNTF {
+    optional .PBClient.TowerInfo info = 1;
+    repeated .PBClient.GoodsItem reward = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+}
+
+message ClientBuySpecialREQ {
+    required int32 id = 1;
+}
+
+message ClientBuySpecialACK {
+    required int32 errNo = 1;
+}
+
+message ClientBuySpecialNTF {
+    required int32 id = 1;
+    required .PBClient.GoodsItem goods = 2;
+    repeated .PBClient.GoodsItem cost = 3;
+    repeated .PBClient.Statistic glory = 4;
+    repeated .PBClient.Statistic day = 5;
+    repeated .PBClient.Statistic week = 6;
+    repeated .PBClient.Statistic month = 7;
+}
+
+message ClientGetBuyNumberREQ {
+    optional int32 type = 1;
+}
+
+message ClientGetBuyNumberACK {
+    required int32 errNo = 1;
+}
+
+message ClientGetBuyNumberNTF {
+    repeated .PBClient.ShopInfo buyItem = 1;
+    repeated .PBClient.ShopInfo dayItem = 2;
+    repeated .PBClient.ShopInfo weekItem = 3;
+    repeated .PBClient.ShopInfo monthItem = 4;
+    repeated .PBClient.ShopInfo yearItem = 5;
+    repeated .PBClient.ShopInfo unResetItem = 6;
+    required int64 monthCardBuyTime = 7;
+    required int64 monthCardRemaining = 8;
+    required int64 bigMonthCardBuyTime = 9;
+    required int32 bigMonthCardVersion = 10;
+    repeated .PBClient.PayCard cards = 11;
+}
+
+message ClientGetHomeDataREQ {
+    optional string rev = 1;
+}
+
+message ClientGetHomeDataACK {
+    required int32 errNo = 1;
+}
+
+message ClientGetHomeDataNTF {
+    repeated .PBClient.HomeInfo info = 1;
+    required int32 role = 2;
+}
+
+message ClientHomeBuildREQ {
+    required int32 homeId = 1;
+}
+
+message ClientHomeBuildACK {
+    required int32 errNo = 1;
+}
+
+message ClientHomeBuildNTF {
+    repeated .PBClient.GoodsItem cost = 1;
+    required .PBClient.HomeInfo homeInfo = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+    required int32 frontHomeID = 7;
+    repeated .PBClient.GoodsItem goods = 8;
+    required .PBClient.VigorInfo vigor = 9;
+}
+
+message ClientHomeBaseBuildREQ {
+    optional string rev = 1;
+}
+
+message ClientHomeBaseBuildACK {
+    required int32 errNo = 1;
+}
+
+message ClientHomeBaseBuildNTF {
+    repeated .PBClient.HomeInfo homeInfo = 1;
+}
+
+message ClientHomeReapREQ {
+    required int32 homeId = 1;
+}
+
+message ClientHomeReapACK {
+    required int32 errNo = 1;
+}
+
+message ClientHomeReapNTF {
+    message item {
+        required int64 uTime = 1;
+        required int32 homeId = 2;
+    }
+    repeated .PBClient.GoodsItem goods = 1;
+    repeated .PBClient.ClientHomeReapNTF.item homeUP = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+    required .PBClient.VigorInfo vigor = 7;
+}
+
+message ClientStartHomeExpeditionREQ {
+    message Item {
+        required int32 expeditionId = 1;
+        repeated int32 heroIds = 2;
+        required int32 homeId = 3;
+    }
+    repeated .PBClient.ClientStartHomeExpeditionREQ.Item expeditions = 1;
+}
+
+message ClientStartHomeExpeditionACK {
+    required int32 errNo = 1;
+}
+
+message ClientStartHomeExpeditionNTF {
+    repeated .PBClient.ExpeditionInfo expeditionInfos = 1;
+}
+
+message ClientEndHomeExpeditionREQ {
+    repeated int32 Ids = 1;
+    required int32 homeId = 2;
+}
+
+message ClientEndHomeExpeditionACK {
+    required int32 errNo = 1;
+}
+
+message ClientEndHomeExpeditionNTF {
+    message Item {
+        required .PBClient.ExpeditionInfo expeditionInfos = 1;
+        repeated .PBClient.GoodsItem goods = 2;
+    }
+    repeated .PBClient.ClientEndHomeExpeditionNTF.Item rewardsInfos = 1;
+    repeated .PBClient.Statistic glory = 2;
+    repeated .PBClient.Statistic day = 3;
+    repeated .PBClient.Statistic week = 4;
+    repeated .PBClient.Statistic month = 5;
+}
+
+message ClientCancelHomeExpeditionREQ {
+    repeated int32 Ids = 1;
+}
+
+message ClientCancelHomeExpeditionACK {
+    required int32 errNo = 1;
+}
+
+message ClientCancelHomeExpeditionNTF {
+    repeated .PBClient.ExpeditionInfo expeditionInfos = 1;
+}
+
+message ClientGetHomeExpeditionREQ {
+    required int32 homeId = 1;
+}
+
+message ClientGetHomeExpeditionACK {
+    required int32 errNo = 1;
+}
+
+message ClientGetHomeExpeditionNTF {
+    repeated .PBClient.ExpeditionInfo expeditionInfos = 1;
+}
+
+message ClientHomeMakeREQ {
+    required int32 id = 1;
+    required int32 count = 2;
+}
+
+message ClientHomeMakeACK {
+    required int32 errNo = 1;
+}
+
+message ClientHomeMakeNTF {
+    repeated .PBClient.GoodsItem cost = 1;
+    repeated .PBClient.GoodsItem goods = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+    repeated .PBClient.EquipInfo equip = 7;
+}
+
+message ClientSkillMaterialsMakeREQ {
+    message item {
+        required int32 roleID = 1;
+        required int32 count = 2;
+    }
+    repeated .PBClient.ClientSkillMaterialsMakeREQ.item items = 1;
+}
+
+message ClientSkillMaterialsMakeACK {
+    required int32 errNo = 1;
+}
+
+message ClientSkillMaterialsMakeNTF {
+    repeated .PBClient.GoodsItem cost = 1;
+    repeated .PBClient.GoodsItem goods = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+}
+
+message ClientGetGameInfoREQ {
+    optional string rev = 1;
+}
+
+message ClientGetGameInfoACK {
+    required int32 errNo = 1;
+}
+
+message ClientGetGameInfoNTF {
+    required int32 mapID = 1;
+    required int32 pos = 2;
+    required int32 answer = 3;
+    required int32 count = 4;
+    repeated int32 events = 5;
+    required int32 maxCount = 6;
+    required int32 roleID = 7;
+}
+
+message ClientReportGameInfoREQ {
+    required int32 eventID = 1;
+    required int32 score = 2;
+}
+
+message ClientReportGameInfoACK {
+    required int32 errNo = 1;
+}
+
+message ClientReportGameInfoNTF {
+    required int32 eventID = 1;
+    required int32 pos = 2;
+    required int32 count = 3;
+    repeated int32 events = 4;
+    repeated .PBClient.Statistic glory = 5;
+    repeated .PBClient.Statistic day = 6;
+    repeated .PBClient.Statistic week = 7;
+    repeated .PBClient.Statistic month = 8;
+}
+
+message ClientAnswerGameInfoREQ {
+    required int32 roleID = 1;
+}
+
+message ClientAnswerGameInfoACK {
+    required int32 errNo = 1;
+}
+
+message ClientAnswerGameInfoNTF {
+    required int32 result = 1;
+    required int32 heroID = 2;
+    required int32 heroFavor = 3;
+}
+
+message ClientGetFriendInfoREQ {
+    required int32 page = 1;
+    required int32 status = 2;
+}
+
+message ClientGetFriendInfoACK {
+    required int32 errNo = 1;
+}
+
+message FriendSupportInfo {
+    required int32 heroID = 1;
+    required int32 heroLevel = 2;
+    required int32 heroExp = 3;
+    required int32 heroStar = 4;
+    required int32 heroAwaken = 5;
+    required int32 heroSkillLevel = 6;
+    optional .PBClient.ArmorInfo heroArmor1 = 7;
+    optional .PBClient.ArmorInfo heroArmor2 = 8;
+    required int64 heroCTime = 9;
+    required int32 heroFavor = 10;
+    required int32 slot = 11;
+    repeated int32 equip = 12;
+    optional int32 skin = 13;
+    required int32 heroCurSkill = 14;
+    required bool heroFlag = 15;
+    optional .PBClient.SEquipInfo SEquip = 16;
+}
+
+message ClientGetFriendInfoNTF {
+    message Item {
+        required int32 userID = 1;
+        required string nike = 2;
+        required string remark = 3;
+        required int64 tags = 4;
+        required string signature = 5;
+        required int32 status = 6;
+        required int64 loginTime = 7;
+        required int32 online = 8;
+        required int32 head = 9;
+        required int32 headFrame = 10;
+        required int32 friendLv = 11;
+        repeated .PBClient.FriendSupportInfo support = 12;
+    }
+    repeated .PBClient.ClientGetFriendInfoNTF.Item friends = 1;
+    required int32 vigor = 2;
+    optional int32 clientGold = 3;
+    required int32 gold = 4;
+    required int32 page = 5;
+    required int32 friendCount = 6;
+    required int32 friendApplyCount = 7;
+    required int32 status = 8;
+    required int32 block = 9;
+}
+
+message ClientFriendApplyREQ {
+    required int32 userID = 1;
+}
+
+message ClientFriendApplyACK {
+    required int32 errNo = 1;
+}
+
+message ClientFriendApplyNTF {
+    required int32 userID = 1;
+    repeated .PBClient.Statistic glory = 2;
+}
+
+message ClientFriendApprovalREQ {
+    required int32 userID = 1;
+    required int32 result = 2;
+}
+
+message ClientFriendApprovalACK {
+    required int32 errNo = 1;
+}
+
+message ClientFriendApprovalNTF {
+    required int32 userID = 1;
+    required int32 result = 2;
+}
+
+message ClientFriendDelREQ {
+    repeated int32 friendID = 1;
+}
+
+message ClientFriendDelACK {
+    required int32 errNo = 1;
+}
+
+message ClientFriendDelNTF {
+    repeated int32 friendID = 1;
+    required int32 status = 2;
+}
+
+message ClientFriendSupportGetREQ {
+    optional string rev = 1;
+}
+
+message ClientFriendSupportGetACK {
+    required int32 errNo = 1;
+}
+
+message ClientFriendSupportGetNTF {
+    message Support {
+        required int32 roleID = 1;
+        required int32 slot = 2;
+        required int32 money = 3;
+        required int64 time = 4;
+    }
+    required int32 userID = 1;
+    repeated .PBClient.ClientFriendSupportGetNTF.Support supports = 2;
+}
+
+message ClientFriendSupportChangeREQ {
+    message Support {
+        required int32 roleID = 1;
+        required int32 slot = 2;
+    }
+    repeated .PBClient.ClientFriendSupportChangeREQ.Support supports = 1;
+}
+
+message ClientFriendSupportChangeACK {
+    required int32 errNo = 1;
+}
+
+message ClientFriendSupportChangeNTF {
+    message Support {
+        required int32 roleID = 1;
+        required int32 slot = 2;
+        required int32 money = 3;
+        required int64 time = 4;
+    }
+    repeated .PBClient.ClientFriendSupportChangeNTF.Support supports = 1;
+    repeated .PBClient.GoodsItem goods = 2;
+}
+
+message ClientBattleSupportREQ {
+    optional string rev = 1;
+}
+
+message ClientBattleSupportACK {
+    required int32 errNo = 1;
+}
+
+message ClientBattleSupportNTF {
+    message Armor {
+        required int32 armorID = 1;
+        required int32 skillID = 2;
+        required int32 attr = 3;
+    }
+    message Support {
+        required int32 userID = 1;
+        required int32 roleID = 2;
+        required int32 heroLevel = 3;
+        required int32 heroStar = 4;
+        required int32 heroAwaken = 5;
+        required int32 heroSkillLevel = 6;
+        optional .PBClient.ClientBattleSupportNTF.Armor heroArmor1 = 7;
+        optional .PBClient.ClientBattleSupportNTF.Armor heroArmor2 = 8;
+        repeated int32 heroEquip = 9;
+        required int32 heroFavor = 10;
+        required int32 friend = 11;
+        optional int32 skin = 12;
+        required int32 heroCurSkill = 13;
+        required bool heroFlag = 15;
+    }
+    repeated .PBClient.ClientBattleSupportNTF.Support supports = 1;
+}
+
+message ClientFriendSupportReapREQ {
+    required int32 slot = 1;
+}
+
+message ClientFriendSupportReapACK {
+    required int32 errNo = 1;
+}
+
+message ClientFriendSupportReapNTF {
+    message Support {
+        required int32 roleID = 1;
+        required int32 slot = 2;
+        required int32 money = 3;
+        required int64 time = 4;
+    }
+    repeated .PBClient.ClientFriendSupportReapNTF.Support supports = 1;
+    repeated .PBClient.GoodsItem goods = 2;
+}
+
+message ClientFriendSearchREQ {
+    required int32 userID = 1;
+}
+
+message ClientFriendSearchACK {
+    required int32 errNo = 1;
+}
+
+message ClientFriendSearchNTF {
+    message Item {
+        required int32 userID = 1;
+        required string nike = 2;
+        required string remark = 3;
+        required int64 tags = 4;
+        required string signature = 5;
+        required int32 status = 6;
+        required int64 loginTime = 7;
+        required int32 online = 8;
+        required int32 head = 9;
+        required int32 headFrame = 10;
+        required int32 friendLv = 11;
+        repeated .PBClient.FriendSupportInfo support = 12;
+    }
+    repeated .PBClient.ClientFriendSearchNTF.Item friends = 1;
+}
+
+message ClientFriendInfoREQ {
+    required int32 friendID = 1;
+}
+
+message ClientFriendInfoACK {
+    required int32 errNo = 1;
+}
+
+message ClientFriendInfoNTF {
+    repeated .PBClient.FriendSupportInfo supports = 1;
+    repeated int32 careerID = 2;
+    required int32 roleNum = 3;
+    required int32 friendLv = 4;
+    repeated int32 manualID = 5;
+    required int32 friendID = 6;
+    required string friendNick = 7;
+    required string friendRemark = 8;
+    required string signature = 9;
+    required int32 bRank = 10;
+    required int32 bscore = 11;
+    required int32 sRank = 12;
+    required int32 score = 13;
+    required int32 menuRoleID = 14;
+    required int32 Favor = 15;
+    required int32 head = 16;
+    required int32 headFrame = 17;
+    required int64 lastTime = 18;
+    required int32 online = 19;
+    optional int32 skin = 20;
+    required int32 bRankLevel = 21;
+    optional int32 championTop = 22;
+}
+
+message ClientFriendSetRemarkREQ {
+    required int32 friendID = 1;
+    required string remark = 2;
+}
+
+message ClientFriendSetRemarkACK {
+    required int32 errNo = 1;
+}
+
+message ClientFriendSetRemarkNTF {
+    required int32 friendID = 1;
+    required string remark = 2;
+}
+
+message ClientFriendLikeREQ {
+    required int32 friendID = 1;
+}
+
+message ClientFriendLikeACK {
+    required int32 errNo = 1;
+}
+
+message ClientFriendLikeNTF {
+    message friendInfo {
+        required int32 friendID = 1;
+        required int64 tags = 2;
+    }
+    repeated .PBClient.GoodsItem Goods = 1;
+    repeated .PBClient.ClientFriendLikeNTF.friendInfo friendInfos = 2;
+    required int32 count = 3;
+    repeated .PBClient.Statistic glory = 4;
+    repeated .PBClient.Statistic day = 5;
+    repeated .PBClient.Statistic week = 6;
+    repeated .PBClient.Statistic month = 7;
+}
+
+message ClientFriendLikeGetREQ {
+    required int32 vigor = 1;
+    required int32 gold = 2;
+    required int64 utime = 3;
+}
+
+message ClientFriendLikeGetACK {
+    required int32 errNo = 1;
+}
+
+message ClientFriendLikeGetNTF {
+    required int32 vigorCount = 1;
+    required int32 goldCount = 2;
+    required int64 utime = 3;
+}
+
+message ClientChooseBattleRewardREQ {
+    required int32 status = 1;
+}
+
+message ClientChooseBattleRewardACK {
+    required int32 errNo = 1;
+}
+
+message ClientChooseBattleRewardNTF {
+    message Hero {
+        required int32 heroID = 1;
+        required int32 heroLevel = 2;
+        required int32 heroExp = 3;
+        required int32 heroMaxLevel = 4;
+    }
+    required int32 levelID = 1;
+    required int32 levelStar = 2;
+    required int32 userLevel = 3;
+    required int32 userExp = 4;
+    required .PBClient.VigorInfo vigor = 5;
+    repeated .PBClient.GoodsItem cost = 6;
+    repeated .PBClient.GoodsItem reward = 7;
+    repeated .PBClient.ClientChooseBattleRewardNTF.Hero heroInfos = 8;
+    repeated .PBClient.Statistic glory = 9;
+    repeated .PBClient.Statistic day = 10;
+    repeated .PBClient.Statistic week = 11;
+    repeated .PBClient.Statistic month = 12;
+    repeated int32 activityPos = 13;
+    optional int32 supportNum = 14;
+    required int32 weekCopyNum = 15;
+    required int32 weekCopyNumTotal = 18;
+}
+
+message ClientHighLadderBattleExREQ {
+    required int32 type = 1;
+    optional int32 isBack = 2;
+}
+
+message ClientHighLadderBattleExACK {
+    required int32 errNo = 1;
+}
+
+message ClientHighLadderPlayBackExREQ {
+    required string token = 1;
+}
+
+message ClientHighLadderPlayBackExACK {
+    required int32 errNo = 1;
+}
+
+message ClientHighLadderBattleExNTF {
+    required string name = 1;
+    required int32 score = 2;
+    required int32 rank = 3;
+    repeated .PBClient.FighterAttr team = 4;
+    required string selfName = 5;
+    required int32 selfScore = 6;
+    required int32 selfRank = 7;
+    repeated .PBClient.FighterAttr selfTeam = 8;
+    required int32 type = 9;
+    optional .PBClient.BattleVideos video = 10;
+    required string token = 11;
+    repeated .PBClient.GoodsItem goods = 12;
+    required int32 result = 13;
+    required int32 aScore = 14;
+    required int32 aRank = 15;
+    required int32 dScore = 16;
+    required int32 dRank = 17;
+    repeated .PBClient.Statistic day = 18;
+    repeated .PBClient.Statistic week = 19;
+    repeated .PBClient.Statistic month = 20;
+    repeated .PBClient.Statistic glory = 21;
+    repeated int32 aSkin = 22;
+    repeated int32 dSkin = 23;
+    optional int32 bCount = 24;
+    required int32 selfRankLevel = 25;
+    required int32 RankLevel = 26;
+    optional int32 selfRankLevelPercent = 27;
+}
+
+message ClientPVPBackgroundSetREQ {
+    required int32 type = 1;
+    required int32 count = 2;
+}
+
+message ClientPVPBackgroundSetACK {
+    required int32 errNo = 1;
+}
+
+message ClientPVPBackgroundSetNTF {
+    required int32 type = 1;
+    required int32 count = 2;
+    required int64 time = 3;
+    required int32 nowCount = 4;
+}
+
+message ClientHighLadderBattleRewardREQ {
+    required int32 status = 1;
+}
+
+message ClientHighLadderBattleRewardACK {
+    required int32 errNo = 1;
+}
+
+message ClientHighLadderBattleRewardNTF {
+    required string token = 1;
+    repeated .PBClient.GoodsItem goods = 2;
+    required int32 result = 3;
+    required int32 aScore = 4;
+    required int32 aRank = 5;
+    required int32 dScore = 6;
+    required int32 dRank = 7;
+    repeated .PBClient.Statistic day = 8;
+    repeated .PBClient.Statistic week = 9;
+    repeated .PBClient.Statistic month = 10;
+    repeated .PBClient.Statistic glory = 11;
+    required int32 selfRankLevel = 12;
+    required int32 RankLevel = 13;
+}
+
+message ClientActivityGetREQ {
+    optional string rev = 1;
+}
+
+message ClientActivityGetACK {
+    required int32 errNo = 1;
+}
+
+message ClientActivityGetNTF {
+    repeated .PBClient.ActivityItem events = 1;
+}
+
+message ClientActivityGetRewardREQ {
+    required int32 activityId = 1;
+    required int32 rewardId = 2;
+    required int32 rewardType = 3;
+}
+
+message ClientActivityGetRewardACK {
+    required int32 errNo = 1;
+}
+
+message ClientActivityGetRewardNTF {
+    required int32 activityId = 1;
+    required string reward = 2;
+    repeated .PBClient.GoodsItem goods = 3;
+    required int32 rewardCount = 4;
+    required int64 rewardTime = 5;
+    repeated .PBClient.Statistic glory = 6;
+    repeated .PBClient.Statistic day = 7;
+    repeated .PBClient.Statistic week = 8;
+    repeated .PBClient.Statistic month = 9;
+    optional int32 rewardId = 10;
+    repeated .PBClient.GoodsItem cost = 11;
+}
+
+message ClientGetRandShopItemREQ {
+    optional string rev = 1;
+}
+
+message ClientGetRandShopItemACK {
+    required int32 errNo = 1;
+}
+
+message ClientGetRandShopItemNTF {
+    message ShopItem {
+        required int32 id = 1;
+        required int32 count = 2;
+        required int64 time = 3;
+        required int32 goodsID = 4;
+        required int32 goodsType = 5;
+        required int32 goodsNum = 6;
+    }
+    message MonthCard {
+        required int64 buyTime = 1;
+        required int64 remaining = 2;
+    }
+    repeated .PBClient.ClientGetRandShopItemNTF.ShopItem items = 1;
+    optional .PBClient.ClientGetRandShopItemNTF.MonthCard card = 2;
+}
+
+message ClientBuyRandShopItemREQ {
+    required int32 id = 1;
+    required int64 time = 2;
+    required int32 count = 3;
+}
+
+message ClientBuyRandShopItemACK {
+    required int32 errNo = 1;
+}
+
+message ClientBuyRandShopItemNTF {
+    required int32 id = 1;
+    required int32 count = 2;
+    repeated .PBClient.GoodsItem goods = 3;
+    repeated .PBClient.GoodsItem cost = 4;
+    repeated .PBClient.EquipInfo equip = 5;
+    repeated .PBClient.Statistic glory = 6;
+    repeated .PBClient.Statistic day = 7;
+    repeated .PBClient.Statistic week = 8;
+    repeated .PBClient.Statistic month = 9;
+}
+
+message ClientBuyPassesLevelREQ {
+    required int32 count = 1;
+}
+
+message ClientBuyPassesLevelACK {
+    required int32 errNo = 1;
+}
+
+message ClientBuyPassesLevelNTF {
+    optional int32 activityId = 1;
+    optional int32 version = 2;
+    optional int32 score = 3;
+    optional int64 uTime = 4;
+    repeated .PBClient.GoodsItem cost = 5;
+    repeated .PBClient.GoodsItem goods = 6;
+    repeated .PBClient.Statistic glory = 7;
+    repeated .PBClient.Statistic day = 8;
+    repeated .PBClient.Statistic week = 9;
+    repeated .PBClient.Statistic month = 10;
+}
+
+message ClientMarqueeNTF {
+    repeated .PBClient.MarqueeItem marquee = 1;
+}
+
+message ClientShareREQ {
+    required int32 id = 1;
+}
+
+message ClientShareACK {
+    required int32 errNo = 1;
+}
+
+message ClientShareNTF {
+    repeated .PBClient.Statistic glory = 1;
+    repeated .PBClient.Statistic day = 2;
+    repeated .PBClient.Statistic week = 3;
+    repeated .PBClient.Statistic month = 4;
+}
+
+message ClientActivityMoveREQ {
+    required int32 id = 1;
+}
+
+message ClientActivityMoveACK {
+    required int32 errNo = 1;
+}
+
+message ClientActivityMoveNTF {
+    required int32 id = 1;
+}
+
+message ClientCDKeyREQ {
+    required string key = 1;
+}
+
+message ClientCDKeyACK {
+    required int32 errNo = 1;
+}
+
+message ClientCDKeyNTF {
+    required int32 email = 1;
+}
+
+message ClientGetClubInfoREQ {
+    optional int32 id = 1;
+}
+
+message ClientGetClubInfoACK {
+    required int32 errNo = 1;
+}
+
+message ClientGetClubInfoNTF {
+    message Club {
+        message User {
+            required int32 id = 1;
+            required int32 job = 2;
+            required int32 dedication = 3;
+            required int32 level = 4;
+            required string name = 5;
+            required int32 isOnline = 6;
+            required int32 head = 7;
+            required int32 headFrame = 8;
+        }
+        message Skill {
+            required int32 id = 1;
+        }
+        message Audit {
+            required int32 id = 1;
+            required int32 level = 2;
+            required string name = 3;
+            required int32 head = 4;
+            required int32 headFrame = 5;
+        }
+        message Donate {
+            required int32 id = 1;
+            required int32 count = 2;
+        }
+        required int32 id = 1;
+        required string name = 2;
+        required string notice = 3;
+        required int32 level = 4;
+        required int32 exp = 5;
+        required int32 money = 6;
+        repeated .PBClient.ClientGetClubInfoNTF.Club.User user = 7;
+        repeated .PBClient.ClientGetClubInfoNTF.Club.Skill skill = 8;
+        repeated .PBClient.ClientClubChatNTF note = 9;
+        required int32 recruitType = 10;
+        required int32 recruitLevelLimit = 11;
+        required int32 Score = 12;
+        repeated .PBClient.ClientGetClubInfoNTF.Club.Donate donate = 13;
+        repeated .PBClient.ClientGetClubInfoNTF.Club.Audit audit = 14;
+        optional int64 dismissal = 15;
+    }
+    optional .PBClient.ClientGetClubInfoNTF.Club club = 1;
+    repeated .PBClient.ClientGetClubInfoNTF.Club recommendClub = 2;
+    repeated int32 applyID = 3;
+}
+
+message ClientCreateClubInfoREQ {
+    required string name = 1;
+}
+
+message ClientCreateClubInfoACK {
+    required int32 errNo = 1;
+}
+
+message ClientCreateClubInfoNTF {
+    message User {
+        required int32 id = 1;
+        required int32 job = 2;
+        required int32 dedication = 3;
+        required int32 level = 4;
+        required string name = 5;
+        required int32 isOnline = 6;
+        required int32 head = 7;
+        required int32 headFrame = 8;
+    }
+    message Skill {
+        required int32 id = 1;
+    }
+    required int32 id = 1;
+    required string name = 2;
+    required string notice = 3;
+    required int32 level = 4;
+    required int32 exp = 5;
+    required int32 money = 6;
+    repeated .PBClient.ClientCreateClubInfoNTF.User user = 7;
+    repeated .PBClient.ClientCreateClubInfoNTF.Skill skill = 8;
+    repeated .PBClient.ClientClubChatNTF note = 9;
+    required int32 recruitType = 10;
+    required int32 recruitLevelLimit = 11;
+    required int32 Score = 12;
+    repeated .PBClient.GoodsItem cost = 13;
+    repeated .PBClient.Statistic glory = 14;
+    repeated .PBClient.Statistic day = 15;
+    repeated .PBClient.Statistic week = 16;
+    repeated .PBClient.Statistic month = 17;
+}
+
+message ClientClubDonateREQ {
+    required int32 id = 1;
+}
+
+message ClientClubDonateACK {
+    required int32 errNo = 1;
+}
+
+message ClientClubDonateNTF {
+    repeated .PBClient.GoodsItem cost = 1;
+    repeated .PBClient.GoodsItem goods = 2;
+    required int32 id = 3;
+    required int32 count = 4;
+    repeated .PBClient.Statistic glory = 5;
+    repeated .PBClient.Statistic day = 6;
+    repeated .PBClient.Statistic week = 7;
+    repeated .PBClient.Statistic month = 8;
+}
+
+message ClientJoinClubREQ {
+    required int32 id = 1;
+}
+
+message ClientJoinClubACK {
+    required int32 errNo = 1;
+}
+
+message ClientJoinClubNTF {
+    message Club {
+        message User {
+            required int32 id = 1;
+            required int32 job = 2;
+            required int32 dedication = 3;
+            required int32 level = 4;
+            required string name = 5;
+            required int32 isOnline = 6;
+            required int32 head = 7;
+            required int32 headFrame = 8;
+        }
+        message Skill {
+            required int32 id = 1;
+        }
+        required int32 id = 1;
+        required string name = 2;
+        required string notice = 3;
+        required int32 level = 4;
+        required int32 exp = 5;
+        required int32 money = 6;
+        repeated .PBClient.ClientJoinClubNTF.Club.User user = 7;
+        repeated .PBClient.ClientJoinClubNTF.Club.Skill skill = 8;
+        repeated .PBClient.ClientClubChatNTF note = 9;
+        required int32 recruitType = 10;
+        required int32 recruitLevelLimit = 11;
+        required int32 Score = 12;
+    }
+    optional .PBClient.ClientJoinClubNTF.Club club = 1;
+    required int32 clubId = 2;
+}
+
+message ClientClubSkillREQ {
+    required int32 id = 1;
+}
+
+message ClientClubSkillACK {
+    required int32 errNo = 1;
+}
+
+message ClientClubSkillNTF {
+    required int32 id = 1;
+    repeated .PBClient.Statistic glory = 2;
+    repeated .PBClient.Statistic day = 3;
+    repeated .PBClient.Statistic week = 4;
+    repeated .PBClient.Statistic month = 5;
+    repeated .PBClient.GoodsItem cost = 6;
+}
+
+message ClientAuditClubREQ {
+    required int32 userID = 1;
+    required int32 audit = 2;
+    required int32 clubId = 3;
+}
+
+message ClientAuditClubACK {
+    required int32 errNo = 1;
+}
+
+message ClientAuditClubNTF {
+    required int32 clubId = 1;
+    required int32 result = 2;
+}
+
+message ClientModifyClubREQ {
+    message User {
+        required int32 id = 1;
+        required int32 job = 2;
+    }
+    message Info {
+        optional string name = 1;
+        optional string notice = 2;
+        optional int32 recruitType = 3;
+        optional int32 recruitLevelLimit = 4;
+    }
+    optional .PBClient.ClientModifyClubREQ.User user = 1;
+    optional .PBClient.ClientModifyClubREQ.Info info = 2;
+    optional int32 dismiss = 3;
+}
+
+message ClientModifyClubACK {
+    required int32 errNo = 1;
+}
+
+message ClientModifyClubNTF {
+    message User {
+        required int32 id = 1;
+        required int32 job = 2;
+    }
+    message Info {
+        optional string name = 1;
+        optional string notice = 2;
+        optional int32 recruitType = 3;
+        optional int32 recruitLevelLimit = 4;
+    }
+    optional .PBClient.ClientModifyClubNTF.User user = 1;
+    optional .PBClient.ClientModifyClubNTF.Info info = 2;
+    required int64 dismissTime = 3;
+    required int64 calmTime = 4;
+}
+
+message ClientChangeBirthdayREQ {
+    required string Birthday = 1;
+}
+
+message ClientChangeBirthdayACK {
+    required int32 errNo = 1;
+}
+
+message ClientChangeBirthdayNTF {
+    required string Birthday = 1;
+}
+
+message ClientChangeSkinREQ {
+    required int32 skin = 1;
+}
+
+message ClientChangeSkinACK {
+    required int32 errNo = 1;
+}
+
+message ClientChangeSkinNTF {
+    required int32 skin = 1;
+}
+
+message ClientGetLotteryLogREQ {
+    message Filter {
+        required int32 iD = 1;
+    }
+    required .PBClient.ClientGetLotteryLogREQ.Filter filter = 1;
+    required int32 page = 2;
+    required int32 clientRecruitIndex = 3;
+}
+
+message ClientGetLotteryLogACK {
+    required int32 errNo = 1;
+    required int32 extraErrNo = 2;
+}
+
+message ClientGetLotteryLogNTF {
+    message Info {
+        required int32 goodsType = 1;
+        required int32 goodsID = 2;
+        required int32 goodsNum = 3;
+        required int64 time = 4;
+    }
+    required int32 total_count = 1;
+    required int32 page_num = 2;
+    required int32 page_size = 3;
+    required int32 total_page = 4;
+    repeated .PBClient.ClientGetLotteryLogNTF.Info log = 5;
+}
+
+message ClientGetServerTimeREQ {
+    optional string rev = 1;
+}
+
+message ClientGetServerTimeACK {
+    required int32 errNo = 1;
+}
+
+message ClientGetServerTimeNTF {
+    required int64 time = 1;
+}
+
+message TowerHero {
+    required int32 heroID = 1;
+    required int32 hP = 2;
+}
+
+message TowerStage {
+    required int32 level = 1;
+    required uint32 status = 2;
+}
+
+message ClientGetMonthlyTowerREQ {
+}
+
+message ClientGetMonthlyTowerACK {
+    required int32 errNo = 1;
+}
+
+message InnerTower {
+    repeated .PBClient.TowerHero innerTowerHero = 1;
+    repeated .PBClient.TowerHero innerEnemyHP = 2;
+    repeated .PBClient.TowerStage innerTowerStage = 3;
+    repeated int32 innerTowerBuff = 4;
+    required int32 innerCurLevel = 5;
+    required int32 innerHeroResetCnt = 6;
+}
+
+message ClientGetMonthlyTowerNTF {
+    required int32 version = 1;
+    required int64 openTs = 2;
+    required int64 closeTs = 3;
+    required int32 curLevel = 4;
+    required int32 heroResetCnt = 5;
+    repeated .PBClient.TowerHero towerHero = 6;
+    repeated .PBClient.TowerStage towerStage = 7;
+    repeated .PBClient.TowerHero enemyHP = 8;
+    required int32 heroResetCntTotal = 9;
+    required .PBClient.InnerTower innerTower = 10;
+    required int32 innerTowerResetCnt = 11;
+    required int32 innerTopScore = 12;
+    repeated int32 innerClaimedReward = 13;
+    repeated int32 innerTowerBuffSave = 14;
+}
+
+message ClientMonthlyTowerFightREQ {
+    required int32 level = 1;
+}
+
+message ClientMonthlyTowerFightACK {
+    required int32 errNo = 1;
+}
+
+message ClientMonthlyTowerFightNTF {
+    required string weather = 1;
+    required .PBClient.BattleVideos video = 2;
+    repeated .PBClient.TowerHero towerHero = 3;
+    repeated .PBClient.GoodsItem reward = 4;
+    repeated .PBClient.Statistic glory = 5;
+    repeated .PBClient.Statistic day = 6;
+    repeated .PBClient.Statistic week = 7;
+    repeated .PBClient.Statistic month = 8;
+    repeated .PBClient.TowerHero innerTowerHero = 9;
+    required int32 innerTopScore = 10;
+    required bool leftWin = 11;
+}
+
+message ClientTowerHeroResetREQ {
+}
+
+message ClientTowerHeroResetACK {
+    required int32 errNo = 1;
+}
+
+message ClientTowerHeroResetNTF {
+    required int32 heroResetCnt = 1;
+    required int64 lastResetTs = 2;
+    repeated .PBClient.TowerHero heroInfo = 3;
+    repeated .PBClient.GoodsItem cost = 4;
+    required int32 heroResetCntTotal = 5;
+}
+
+message ClientDropInfoREQ {
+    repeated int32 DropID = 1;
+}
+
+message ClientDropInfoACK {
+    required int32 errNo = 1;
+}
+
+message ClientDropInfoNTF {
+    message DropItem {
+        required int32 id = 1;
+        required string goods = 2;
+    }
+    repeated .PBClient.ClientDropInfoNTF.DropItem Items = 1;
+}
+
+message ClientSetHeroSkillREQ {
+    required int32 heroID = 1;
+    required int32 skillLevel = 2;
+}
+
+message ClientSetHeroSkillACK {
+    required int32 errNo = 1;
+}
+
+message ClientSetHeroSkillNTF {
+    required .PBClient.HeroInfo heroInfo = 1;
+}
+
+message ClientExpansionUPREQ {
+    required int32 eventID = 1;
+    required int32 expansionID = 2;
+}
+
+message ClientExpansionUPACK {
+    required int32 errNo = 1;
+}
+
+message ClientExpansionUPNTF {
+    required int32 eventID = 1;
+    required int32 expansionLevel = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+    repeated .PBClient.GoodsItem cost = 7;
+}
+
+message ClientTwisterGameUPREQ {
+    required int32 eventID = 1;
+    required int32 targetID = 2;
+}
+
+message ClientTwisterGameUPACK {
+    required int32 errNo = 1;
+}
+
+message ClientTwisterGameUPNTF {
+    required int32 eventID = 1;
+    required int32 poolID = 2;
+    required string poolGoods = 3;
+}
+
+message ClientTwisterGameResetREQ {
+    required int32 eventID = 1;
+    required int32 targetID = 2;
+}
+
+message ClientTwisterGameResetACK {
+    required int32 errNo = 1;
+}
+
+message ClientTwisterGameResetNTF {
+    required int32 eventID = 1;
+    required int32 poolID = 2;
+    required string poolGoods = 3;
+}
+
+message ClientTwisterGameLotteryREQ {
+    required int32 eventID = 1;
+    required int32 targetID = 2;
+    required int32 num = 3;
+}
+
+message ClientTwisterGameLotteryACK {
+    required int32 errNo = 1;
+}
+
+message ClientTwisterGameLotteryNTF {
+    required int32 eventID = 1;
+    required int32 poolID = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+    repeated .PBClient.GoodsItem goods = 7;
+    repeated .PBClient.GoodsItem cost = 8;
+    required string poolGoods = 9;
+}
+
+message ClientLevelDropInfoREQ {
+    repeated int32 levelID = 1;
+}
+
+message ClientLevelDropInfoACK {
+    required int32 errNo = 1;
+}
+
+message ClientLevelDropInfoNTF {
+    message dropItem {
+        required int32 dropID = 1;
+        required int32 num = 2;
+        required string dropGoods = 3;
+    }
+    message item {
+        required string reward = 1;
+        repeated .PBClient.ClientLevelDropInfoNTF.dropItem drop = 2;
+        repeated .PBClient.GoodsItem victory = 3;
+        repeated .PBClient.GoodsItem roleEXP = 4;
+        repeated .PBClient.GoodsItem failure = 5;
+        required int32 levelID = 6;
+        repeated .PBClient.GoodsItem levelCost = 7;
+    }
+    repeated .PBClient.ClientLevelDropInfoNTF.item Info = 1;
+    required int32 weekCopyNum = 2;
+    required int32 weekCopyNumTotal = 3;
+}
+
+message ClientGetMonthTowerRankREQ {
+    optional string rev = 1;
+}
+
+message ClientGetMonthTowerRankACK {
+    required int32 errNo = 1;
+}
+
+message ClientGetMonthTowerRankNTF {
+    message Item {
+        required int64 score = 1;
+        required int32 rank = 2;
+        required string nike = 3;
+        required int32 head = 4;
+        required int32 headFrame = 5;
+        required int32 level = 6;
+        required int32 count = 7;
+        required string title = 8;
+        required int32 id = 9;
+        required int32 hardCount = 10;
+        required int32 menuRoleID = 11;
+    }
+    repeated .PBClient.ClientGetMonthTowerRankNTF.Item info = 1;
+    optional .PBClient.ClientGetMonthTowerRankNTF.Item ownInfo = 2;
+    repeated .PBClient.ClientGetMonthTowerRankNTF.Item lastInfo = 3;
+    optional .PBClient.ClientGetMonthTowerRankNTF.Item lastOwnInfo = 4;
+}
+
+message ClientTaskRewardOneKeyReq {
+    required int32 subType = 1;
+}
+
+message ClientTaskRewardOneKeyAck {
+    message Tasks {
+        required int32 taskType = 1;
+        repeated int32 taskID = 2;
+    }
+    message Events {
+        required int32 id = 1;
+        required int32 score = 2;
+    }
+    required int32 errNo = 1;
+    repeated .PBClient.ClientTaskRewardOneKeyAck.Tasks tasks = 2;
+    repeated .PBClient.GoodsItem reward = 3;
+    repeated .PBClient.GoodsItem medal = 4;
+    optional int32 dayScore = 5;
+    optional int32 weekScore = 6;
+    optional int32 monthScore = 7;
+    repeated .PBClient.Statistic glory = 8;
+    repeated .PBClient.Statistic day = 9;
+    repeated .PBClient.Statistic week = 10;
+    repeated .PBClient.Statistic month = 11;
+    repeated .PBClient.ClientTaskRewardOneKeyAck.Events events = 12;
+}
+
+message NGame {
+    required int32 RoleID = 1;
+    required int32 Phase = 2;
+    required string GameIDs = 3;
+    required string GameReward = 4;
+}
+
+message ClientGetNGameInfoREQ {
+    optional string rev = 1;
+}
+
+message ClientGetNGameInfoACK {
+    required int32 errNo = 1;
+}
+
+message ClientGetNGameInfoNTF {
+    repeated .PBClient.NGame GameS = 1;
+}
+
+message ClientNGamePhaseUPREQ {
+    required int32 RoleID = 1;
+    required int32 Phase = 2;
+    required int32 GameID = 3;
+}
+
+message ClientNGamePhaseUPACK {
+    required int32 errNo = 1;
+}
+
+message ClientNGamePhaseUPNTF {
+    required .PBClient.NGame GameS = 1;
+    repeated .PBClient.GoodsItem cost = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+}
+
+message ClientNGameFinishREQ {
+    required int32 RoleID = 1;
+    required int32 GameID = 2;
+}
+
+message ClientNGameFinishACK {
+    required int32 errNo = 1;
+}
+
+message ClientNGameFinishNTF {
+    required .PBClient.NGame GameS = 1;
+}
+
+message ClientNGameRewardREQ {
+    required int32 RoleID = 1;
+    required int32 GameID = 2;
+}
+
+message ClientNGameRewardACK {
+    required int32 errNo = 1;
+}
+
+message ClientNGameRewardNTF {
+    required .PBClient.NGame GameS = 1;
+    repeated .PBClient.GoodsItem reward = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+}
+
+message ClientLimitSignReq {
+    required int32 id = 1;
+    required int32 activityId = 2;
+}
+
+message ClientLimitSignNtf {
+    message Goods {
+        optional .PBClient.HeroInfo hero = 1;
+        repeated .PBClient.GoodsItem goods = 2;
+    }
+    required int32 errNo = 1;
+    repeated .PBClient.Statistic glory = 2;
+    repeated .PBClient.ClientLimitSignNtf.Goods goods = 3;
+}
+
+message ClientLimitSignAck {
+    required int32 errNo = 1;
+}
+
+message SpecialEquip {
+    required int32 ID = 1;
+    required int32 level = 2;
+    required int32 maxLevel = 3;
+    required int32 grade = 4;
+    required int32 maxGrade = 5;
+}
+
+message ClientSEquipMakeREQ {
+    required int32 TargetID = 1;
+    required int32 HeroID = 2;
+}
+
+message ClientSEquipMakeACK {
+    required int32 errNo = 1;
+}
+
+message ClientSEquipMakeNTF {
+    required .PBClient.SpecialEquip specialEquip = 1;
+    repeated .PBClient.GoodsItem cost = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+}
+
+message ClientSEquipUPREQ {
+    required int32 TargetID = 1;
+    required int32 OldLevel = 2;
+    required int32 NewLevel = 3;
+}
+
+message ClientSEquipUPACK {
+    required int32 errNo = 1;
+}
+
+message ClientSEquipUPNTF {
+    required .PBClient.SpecialEquip specialEquip = 1;
+    repeated .PBClient.GoodsItem cost = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+}
+
+message ClientSEquipUPGradeREQ {
+    required int32 TargetID = 1;
+    required int32 OldLevel = 2;
+    required int32 NewLevel = 3;
+}
+
+message ClientSEquipUPGradeACK {
+    required int32 errNo = 1;
+}
+
+message ClientSEquipUPGradeNTF {
+    required .PBClient.SpecialEquip specialEquip = 1;
+    repeated .PBClient.GoodsItem cost = 2;
+    repeated .PBClient.Statistic glory = 3;
+    repeated .PBClient.Statistic day = 4;
+    repeated .PBClient.Statistic week = 5;
+    repeated .PBClient.Statistic month = 6;
+}
+
+message ClientSummerAwardREQ {
+    optional string rev = 1;
+}
+
+message ClientSummerAwardACK {
+    required int32 errNo = 1;
+}
+
+message ClientSummerAwardNTF {
+    repeated .PBClient.GoodsItem summerAward = 1;
+}
+
+message PayPackInfo {
+    required int32 ID = 1;
+    required int64 CreateAt = 2;
+    required int64 Duration = 3;
+    required int32 Group = 4;
+    required int32 NextID = 5;
+    required bool Status = 6;
+}
+
+message ClientPayPackInfoNTF {
+    repeated .PBClient.PayPackInfo PayPackInfoS = 1;
+}
+
+message ClientUPPayPackREQ {
+    optional string rev = 1;
+}
+
+message ClientUPPayPackACK {
+    required int32 errNo = 1;
+}
+
+message ClientRechargeInfoREQ {
+    optional string rev = 1;
+}
+
+message ClientRechargeInfoACK {
+    required int32 errNo = 1;
+}
+
+message ClientRechargeInfoNTF {
+    message event {
+        required int32 ID = 1;
+        required int64 Recharge = 2;
+    }
+    message PassesLevel {
+        optional int32 activityId = 1;
+        optional int32 version = 2;
+        optional int32 score = 3;
+        optional int64 uTime = 4;
+    }
+    repeated .PBClient.GoodsItem goods = 1;
+    repeated .PBClient.ClientRechargeInfoNTF.event events = 2;
+    repeated .PBClient.ShopInfo shops = 3;
+    optional int64 monthCardBuyTime = 4;
+    optional int64 monthCardRemaining = 5;
+    optional int64 bigMonthCardBuyTime = 6;
+    optional int32 bigMonthCardVersion = 7;
+    optional .PBClient.ClientRechargeInfoNTF.PassesLevel passesLevel = 8;
+    repeated .PBClient.PayCard cards = 9;
+}
+
+message ClientRegressionOnceAwardREQ {
+    optional string rev = 1;
+}
+
+message ClientRegressionOnceAwardACK {
+    required int32 errNo = 1;
+}
+
+message ClientRegressionOnceAwardNTF {
+    repeated .PBClient.GoodsItem Goods = 1;
+    required .PBClient.Regression regression = 2;
+}
+
+message ClientRegressionSignAwardREQ {
+    repeated int32 id = 1;
+}
+
+message ClientRegressionSignAwardACK {
+    required int32 errNo = 1;
+}
+
+message ClientRegressionSignAwardNTF {
+    repeated .PBClient.GoodsItem Goods = 1;
+    required .PBClient.Regression regression = 2;
+}
+
+message ClientLightDarkRecruitREQ {
+    required int32 recruitID = 1;
+    required int32 count = 2;
+    required bool isFree = 3;
+    optional int32 channel = 4;
+    required int32 clientRecruitIndex = 5;
+    required int32 gachaType = 6;
+}
+
+message ClientLightDarkRecruitACK {
+    required int32 errNo = 1;
+}
+
+message ClientLightDarkRecruitNTF {
+    message Hero {
+        optional .PBClient.HeroInfo hero = 1;
+        optional .PBClient.EquipInfo equip = 2;
+        repeated .PBClient.GoodsItem goods = 3;
+    }
+    repeated .PBClient.ClientLightDarkRecruitNTF.Hero heros = 1;
+    repeated .PBClient.GoodsItem cost = 2;
+    required .PBClient.LightDarkFreeTime LightDarkFreeTime = 3;
+    repeated .PBClient.Statistic glory = 4;
+    repeated .PBClient.Statistic day = 5;
+    repeated .PBClient.Statistic week = 6;
+    repeated .PBClient.Statistic month = 7;
+    required int32 recruitId = 8;
+    required int32 recruitIndex = 9;
+}
+
+message LightDarkFreeTime {
+    required int64 freeTime = 1;
+    required int32 count = 2;
+    required int32 ID = 3;
+}
+
+message ClientShopListReq {
+}
+
+message ClientShopListAck {
+    required int32 errNo = 1;
+}
+
+message ClientShopListNtf {
+    message ShopUnit {
+        required int32 id = 1;
+        required int64 saleStartTime = 2;
+        required int64 saleEndTime = 3;
+        required int64 discountStartTime = 4;
+        required int64 discountEndTime = 5;
+    }
+    repeated .PBClient.ClientShopListNtf.ShopUnit shopList = 1;
+}
+
+message ClientInnerTowerHeroResetREQ {
+}
+
+message ClientInnerTowerHeroResetACK {
+    required int32 errNo = 1;
+}
+
+message ClientInnerTowerHeroResetNTF {
+    required int32 heroResetCnt = 1;
+}
+
+message ClientInnerTowerResetREQ {
+}
+
+message ClientInnerTowerResetACK {
+    required int32 errNo = 1;
+}
+
+message ClientInnerTowerResetNTF {
+    required .PBClient.InnerTower innerTower = 1;
+    required int32 innerTowerResetCnt = 2;
+    required int32 innerTopScore = 3;
+    repeated int32 innerClaimedReward = 4;
+    repeated int32 innerBuffSave = 5;
+}
+
+message ClientInnerTowerBuffSelectREQ {
+    repeated int32 buffIDs = 1;
+}
+
+message ClientInnerTowerBuffSelectACK {
+    required int32 errNo = 1;
+}
+
+message ClientInnerTowerBuffSelectNTF {
+    repeated int32 innerBuff = 1;
+}
+
+message ClientInnerTowerGetPtRewardREQ {
+    repeated int32 claimID = 1;
+}
+
+message ClientInnerTowerGetPtRewardACK {
+    required int32 errNo = 1;
+}
+
+message ClientInnerTowerGetPtRewardNTF {
+    repeated .PBClient.GoodsItem reward = 1;
+    repeated int32 innerClaimedReward = 2;
+}
+
+message ClientLimitSign2Req {
+    required int32 activityID = 1;
+}
+
+message ClientLimitSign2Ack {
+    required int32 errNo = 1;
+}
+
+message ClientLimitSign2Ntf {
+    message Goods {
+        optional .PBClient.HeroInfo hero = 1;
+        repeated .PBClient.GoodsItem goods = 2;
+    }
+    repeated .PBClient.Statistic glory = 1;
+    repeated .PBClient.ClientLimitSign2Ntf.Goods goods = 2;
+    required .PBClient.LimitSignUnit info = 3;
+}
+
+message ClientMonthlyTowerScoreNtf {
+    required int32 topScore = 1;
+    repeated int32 claimedRewards = 2;
+}
+
+message ClientFriendFightReq {
+    required int32 userID = 1;
+}
+
+message ClientFriendFightAck {
+    required int32 errNo = 1;
+}
+
+message ClientFriendFightNtf {
+    required .PBClient.BattleVideos video = 1;
+    required bool leftWin = 2;
+    required string defName = 3;
+    repeated .PBClient.FighterAttr defTeam = 4;
+    required string selfName = 5;
+    repeated .PBClient.FighterAttr selfTeam = 6;
+    repeated int32 aSkin = 7;
+    repeated int32 dSkin = 8;
+}
+
+message ClientCakeBuildReq {
+    required int32 cakeID = 1;
+}
+
+message ClientCakeBuildAck {
+    required int32 errNo = 1;
+}
+
+message ClientCakeBuildNtf {
+    repeated .PBClient.GoodsItem cost = 1;
+    repeated .PBClient.GoodsItem reward = 2;
+}
+
+message ClientSendGiftReq {
+    required int32 cfgID = 1;
+    required int32 giftID = 2;
+}
+
+message ClientSendGiftAck {
+    required int32 errNo = 1;
+}
+
+message ClientSendGiftNtf {
+    message GiftItem {
+        required int32 id = 1;
+        required bool claimed = 2;
+    }
+    repeated .PBClient.GoodsItem cost = 1;
+    repeated .PBClient.GoodsItem reward = 2;
+    required .PBClient.ClientSendGiftNtf.GiftItem gift = 3;
+}
+
+message ClientReturnGiftReq {
+    required int32 cfgID = 1;
+}
+
+message ClientReturnGiftAck {
+    required int32 errNo = 1;
+}
+
+message ClientReturnGiftNtf {
+    repeated .PBClient.GoodsItem reward = 3;
+}
+
+message ClientGetGiftInfoReq {
+    required int32 activityID = 1;
+}
+
+message ClientGetGiftInfoAck {
+    required int32 errNo = 1;
+}
+
+message ClientGetGiftInfoNtf {
+    message GiftItem {
+        required int32 id = 1;
+        required bool claimed = 2;
+    }
+    repeated .PBClient.ClientGetGiftInfoNtf.GiftItem gift = 1;
+}
+
+message ClientLimitSign2LoginNtf {
+    repeated .PBClient.LimitSignUnit info = 1;
+}
+
+message ClientLimitSign2InfoReq {
+}
+
+message ClientLimitSign2InfoAck {
+    required int32 errNo = 1;
+}
+
+message ClientLimitSign2InfoNtf {
+    message Goods {
+        optional .PBClient.HeroInfo hero = 1;
+        repeated .PBClient.GoodsItem goods = 2;
+    }
+    repeated .PBClient.Statistic glory = 1;
+    repeated .PBClient.ClientLimitSign2InfoNtf.Goods goods = 2;
+    repeated .PBClient.LimitSignUnit info = 3;
+}
+
+message ClientSelectUpNtf {
+    message Item {
+        required int32 lotteryID = 1;
+        repeated int32 selectedUp = 2;
+        required int32 refreshCountdown = 3;
+    }
+    repeated .PBClient.ClientSelectUpNtf.Item lotteryInfo = 1;
+}
+
+message ClientGetPoolPropsReq {
+    required int32 lotteryID = 1;
+}
+
+message ClientGetPoolPropsAck {
+    required int32 errNo = 1;
+}
+
+message ClientGetPoolPropsNtf {
+    message Item {
+        required int32 roleID = 1;
+        required int32 props = 2;
+    }
+    repeated .PBClient.ClientGetPoolPropsNtf.Item poolInfo = 1;
+    required int32 lotteryID = 2;
+}
+
+message ClientSelectUpGachaReq {
+    required int32 lotteryID = 1;
+    required int32 count = 2;
+    optional int32 channel = 3;
+    required int32 clientRecruitIndex = 4;
+}
+
+message ClientSelectUpGachaAck {
+    required int32 errNo = 1;
+}
+
+message ClientSelectUpGachaNtf {
+    message Hero {
+        optional .PBClient.HeroInfo hero = 1;
+        repeated .PBClient.GoodsItem goods = 2;
+    }
+    repeated .PBClient.ClientSelectUpGachaNtf.Hero heros = 1;
+    repeated .PBClient.GoodsItem cost = 2;
+    required int32 up = 3;
+    required int32 count = 4;
+    repeated .PBClient.Statistic glory = 5;
+    repeated .PBClient.Statistic day = 6;
+    repeated .PBClient.Statistic week = 7;
+    repeated .PBClient.Statistic month = 8;
+    required int32 recruitId = 9;
+    repeated .PBClient.GoodsItem goods = 10;
+    required int32 recruitIndex = 11;
+}
+
+message ClientSelectRoleUpReq {
+    required int32 lotteryID = 1;
+    repeated int32 roleID = 2;
+}
+
+message ClientSelectRoleUpAck {
+    required int32 errNo = 1;
+}
+
+message ClientSelectRoleUpNtf {
+    required int32 lotteryID = 1;
+    repeated int32 roleID = 2;
+}
+
+message ClientGetMoonPVPRankReq {
+}
+
+message ClientGetMoonPVPRankAck {
+    required int32 errNo = 1;
+}
+
+message ClientGetMoonPVPRankNtf {
+    message Item {
+        required int64 score = 1;
+        required int32 rank = 2;
+        required string nike = 3;
+        required int32 head = 4;
+        required int32 headFrame = 5;
+        required int32 level = 6;
+        required string title = 7;
+        required int32 id = 8;
+        required int32 menuRoleID = 9;
+        required int32 winCount = 10;
+    }
+    repeated .PBClient.ClientGetMoonPVPRankNtf.Item info = 1;
+    optional .PBClient.ClientGetMoonPVPRankNtf.Item ownInfo = 2;
+    required int32 selfTotalWinCount = 3;
+    required int32 usedFree = 4;
+    required int32 totalFree = 5;
+    required int32 curWinContinue = 6;
+    required int32 maxWinContinue = 7;
+    required int32 winCoverLeft = 8;
+}
+
+message ClientMoonPVPFightReq {
+    required bool paid = 1;
+}
+
+message ClientMoonPVPFightAck {
+    required int32 errNo = 1;
+}
+
+message ClientMoonPVPFightFirstNtf {
+    required string atkName = 1;
+    repeated .PBClient.FighterAttr atkTeam = 2;
+    repeated int32 atkSkin = 3;
+    required string defName = 4;
+    repeated .PBClient.FighterAttr defTeam = 5;
+    repeated int32 defSkin = 6;
+    required .PBClient.BattleVideos video = 7;
+    required string token = 8;
+    required int32 result = 9;
+}
+
+message ClientMoonPVPFightSecondNtf {
+    required string atkName = 1;
+    repeated .PBClient.FighterAttr atkTeam = 2;
+    repeated int32 atkSkin = 3;
+    required string defName = 4;
+    repeated .PBClient.FighterAttr defTeam = 5;
+    repeated int32 defSkin = 6;
+    required .PBClient.BattleVideos video = 7;
+    required string token = 8;
+    required int32 result = 9;
+    repeated int32 atkScore = 10;
+    repeated int32 defScore = 11;
+    repeated .PBClient.GoodsItem goods = 12;
+    required int32 matchResult = 13;
+    repeated .PBClient.Statistic day = 14;
+    repeated .PBClient.Statistic week = 15;
+    repeated .PBClient.Statistic month = 16;
+    repeated .PBClient.Statistic glory = 17;
+    repeated .PBClient.GoodsItem cost = 18;
+    required int32 usedFree = 19;
+    required int32 totalFree = 20;
+    required int32 winCoverLeft = 21;
+}
+
+message ClientGetMoonPVPRecordReq {
+}
+
+message ClientGetMoonPVPRecordAck {
+    required int32 errNo = 1;
+}
+
+message ClientGetMoonPVPRecordNtf {
+    message Item {
+        required int64 otherID = 1;
+        required string otherName = 2;
+        required int32 result = 3;
+        required string firstToken = 4;
+        required string secondToken = 5;
+        required int64 fightTime = 6;
+        repeated int32 atkScore = 7;
+        repeated int32 defScore = 8;
+    }
+    repeated .PBClient.ClientGetMoonPVPRecordNtf.Item records = 1;
+}
+
+message Props {
+    required int32 field = 1;
+    required int64 value = 2;
+}
+
+message Fighter {
+    required int32 uID = 1;
+    required int32 cfgID = 2;
+    required int32 pos = 3;
+    required bool isLeft = 4;
+    required bool Init = 5;
+    repeated .PBClient.Props props = 6;
+}
+
+message BuffInfo {
+    required int32 buffID = 1;
+    required int32 skillID = 2;
+    required int32 duration = 3;
+}
+
+message FightChange {
+    required int32 uID = 1;
+    repeated int64 damage = 2;
+    repeated int32 shield = 3;
+    repeated .PBClient.Props props = 4;
+    repeated .PBClient.BuffInfo buffs = 5;
+}
+
+message VideoSkill {
+    required int32 skillID = 1;
+    required int32 atk = 2;
+    required int32 def = 3;
+    repeated .PBClient.FightChange changes = 4;
+}
+
+message Action {
+    required int32 checkPt = 1;
+    repeated .PBClient.VideoSkill skills = 2;
+}
+
+message StageVideo {
+    required int32 round = 1;
+    required int32 turn = 2;
+    required int32 atk = 3;
+    required int32 def = 4;
+    repeated .PBClient.Action actions = 5;
+}
+
+message RoundAtkOrder {
+    message TurnItem {
+        required int32 turn = 1;
+        repeated int32 atkOrder = 2;
+    }
+    required int32 round = 1;
+    repeated int32 atkOrder = 2;
+    repeated .PBClient.RoundAtkOrder.TurnItem turnChanges = 3;
+}
+
+message BattleVideos {
+    required bool leftWin = 1;
+    repeated .PBClient.Fighter fighters = 2;
+    repeated .PBClient.StageVideo videos = 3;
+    repeated .PBClient.RoundAtkOrder atkOrders = 4;
+}
+
+message ClientSaveErrorInfoReq {
+    message Item {
+        required int32 errTyp = 1;
+        required int64 actionAt = 2;
+        required string errInfo = 3;
+    }
+    repeated .PBClient.ClientSaveErrorInfoReq.Item errs = 1;
+}
+
+message ClientSaveErrorInfoAck {
+    required int32 errNo = 1;
+}
+
+message ClientSkinRandomReq {
+    required int32 goodsID = 1;
+}
+
+message ClientSkinRandomAck {
+    required int32 errNo = 1;
+}
+
+message ClientSkinRandomNtf {
+    message SkinRandomInfo {
+        required string item = 1;
+        required bool isGot = 2;
+    }
+    repeated .PBClient.ClientSkinRandomNtf.SkinRandomInfo skinRandomInfo = 1;
+    required int32 goodsID = 2;
+}
+
+message ClientGetLadderScoreInfoReq {
+}
+
+message ClientGetLadderScoreInfoAck {
+    required int32 errNo = 1;
+}
+
+message ClientGetLadderScoreInfoNtf {
+    required int32 season = 1;
+    required int32 subVersion = 2;
+    required .PBClient.TryHeroPropInfo items = 3;
+}
+
+message ClientGetChampionScoreRankReq {
+    required int32 version = 1;
+}
+
+message ClientGetChampionScoreRankAck {
+    required int32 errNo = 1;
+}
+
+message ClientGetChampionScoreRankNtf {
+    message Item {
+        required int64 onRankTime = 1;
+        required int32 rank = 2;
+        required string nike = 3;
+        required int32 head = 4;
+        required int32 headFrame = 5;
+        required int32 level = 6;
+        required string title = 7;
+        required int32 id = 8;
+        required int32 menuRoleID = 9;
+        required int32 winCount = 10;
+    }
+    repeated .PBClient.ClientGetChampionScoreRankNtf.Item info = 1;
+    optional .PBClient.ClientGetChampionScoreRankNtf.Item ownInfo = 2;
+}
+
+message ChampionDeploy {
+    message Item {
+        required int32 Order = 1;
+        required int32 RoleID = 2;
+        required int32 Level = 3;
+        required int32 Star = 4;
+        required int32 SkillLv = 5;
+    }
+    repeated .PBClient.ChampionDeploy.Item deploy = 1;
+}
+
+message ChampionMember {
+    required int32 rank = 1;
+    required string nike = 2;
+    required int32 head = 3;
+    required int32 headFrame = 4;
+    required int32 level = 5;
+    required string title = 6;
+    required int32 id = 7;
+    required int32 menuRoleID = 8;
+    optional .PBClient.ChampionDeploy atk = 9;
+    optional .PBClient.ChampionDeploy def = 10;
+    required int32 oldScoreRank = 11;
+}
+
+message ClientGetChampionMatchREQ {
+    required int32 version = 1;
+}
+
+message ClientGetChampionMatchACK {
+    required int32 errNo = 1;
+}
+
+message ChampionMatchInfo {
+    required .PBClient.ChampionMember player1 = 1;
+    required .PBClient.ChampionMember player2 = 2;
+    required int32 winner = 3;
+    required string battleToken1 = 4;
+    required string battleToken2 = 5;
+    required int32 matchID = 6;
+}
+
+message ClientGetChampionMatchNTF {
+    required int32 version = 1;
+    required int32 prepareStart = 2;
+    required int32 frozenStart = 3;
+    required int32 rewardStart = 4;
+    repeated .PBClient.ChampionMatchInfo sixteen = 5;
+    repeated .PBClient.ChampionMatchInfo eight = 6;
+    repeated .PBClient.ChampionMatchInfo four = 7;
+    required .PBClient.ChampionMatchInfo thirdPlace = 8;
+    required .PBClient.ChampionMatchInfo champion = 9;
+    required int32 ticketLeft = 10;
+    required int32 totalEnd = 11;
+    required int32 isDeploy = 12;
+    repeated .PBClient.VoteHistory record = 13;
+    repeated .PBClient.ChampionMatchInfo threeTwo = 14;
+}
+
+message HistoryMember {
+    required .PBClient.ChampionMember Player = 1;
+    repeated .PBClient.FighterAttr atk = 2;
+    repeated .PBClient.FighterAttr def = 3;
+    repeated int32 atkSkin = 4;
+    repeated int32 defSkin = 5;
+}
+
+message ChampionHistory {
+    required int32 version = 1;
+    repeated .PBClient.HistoryMember member = 2;
+}
+
+message ClientGetChampionHistoryREQ {
+}
+
+message ClientGetChampionHistoryACK {
+    required int32 errNo = 1;
+}
+
+message ClientGetChampionHistoryNTF {
+    repeated .PBClient.ChampionHistory info = 1;
+}
+
+message ClientChampionVoteREQ {
+    required int32 matchID = 1;
+    required int32 votePlayer = 2;
+    required int32 voteNum = 3;
+}
+
+message ClientChampionVoteACK {
+    required int32 errNo = 1;
+}
+
+message VoteHistory {
+    required int32 matchID = 1;
+    required int32 voteForPlayer = 2;
+    required int32 voteNum = 3;
+    required uint64 winner = 4;
+    required int32 voteChange = 5;
+}
+
+message ClientChampionVoteNTF {
+    required int32 ticketLeft = 1;
+    repeated .PBClient.VoteHistory record = 2;
+}
+
+message ClientActivityListREQ {
+}
+
+message ClientActivityListACK {
+    required int32 errNo = 1;
+}
+
+message ClientActivityListNTF {
+    repeated .PBClient.TimeInfo timeInfo = 1;
+}
+
+message ClientSetSEquipOffREQ {
+    required int32 heroID = 1;
+    required int32 sEquipOff = 2;
+}
+
+message ClientSetSEquipOffACK {
+    required int32 errNo = 1;
+}
+
+message ClientSetSEquipOffNTF {
+    required int32 heroID = 1;
+    required int32 sEquipOff = 2;
+}
+
+message ClientSetFriendBlockReq {
+    required int32 status = 1;
+}
+
+message ClientSetFriendBlockAck {
+    required int32 errNo = 1;
+}
+
+message ClientSetFriendBlockNtf {
+    required int32 status = 1;
+}
+
+message ClientOpenNewActivityNtf {
+    repeated int32 openActivity = 1;
+    repeated .PBClient.TimeInfo newTimeData = 2;
+}
+
+message ClientGetClientRewardReq {
+}
+
+message ClientGetClientRewardAck {
+    required int32 errNo = 1;
+}
+
+message ClientGetClientRewardNtf {
+    repeated int32 infos = 1;
+}
+
+message ClientClaimClientRewardReq {
+    required int32 claimID = 1;
+}
+
+message ClientClaimClientRewardAck {
+    required int32 errNo = 1;
+}
+
+message ClientClaimClientRewardNtf {
+    repeated .PBClient.GoodsItem reward = 1;
+    repeated int32 claimedID = 2;
+}
+
+message ClientGetInvCodeReq {
+}
+
+message ClientGetInvCodeAck {
+    required int32 errNo = 1;
+}
+
+message ClientGetInvCodeNtf {
+    required string invCode = 1;
+    repeated int32 claimRewards = 2;
+    required int32 progress = 3;
+}
+
+message ClientUseInvCodeReq {
+    required string invCode = 1;
+}
+
+message ClientUseInvCodeAck {
+    required int32 errNo = 1;
+}
+
+message ClientUseInvCodeNtf {
+    repeated .PBClient.GoodsItem reward = 1;
+    repeated int32 claimRewards = 2;
+}
+
+message ClientClaimInvRewardReq {
+}
+
+message ClientClaimInvRewardAck {
+    required int32 errNo = 1;
+}
+
+message ClientClaimInvRewardNtf {
+    repeated .PBClient.GoodsItem reward = 1;
+    repeated int32 claimRewards = 2;
+    required int32 progress = 3;
+}
+
+message ClientInvUpdateNtf {
+}
+
+message ClientBingoInfoReq {
+    required int32 activityId = 1;
+}
+
+message ClientBingoInfoAck {
+    required int32 errNo = 1;
+}
+
+message ClientBingoInfoNtf {
+    repeated .PBClient.BingoInfo point = 1;
+}
+
+message BingoInfo {
+    required int32 stage = 1;
+    required int32 x = 2;
+    required int32 y = 3;
+    repeated .PBClient.GoodsItem goods = 4;
+}
+
+message ClientBingoDrawReq {
+    required int32 activityId = 1;
+    required int32 stage = 2;
+    required int32 x = 3;
+    required int32 y = 4;
+}
+
+message ClientBingoDrawAck {
+    required int32 errNo = 1;
+}
+
+message ClientBingoDrawNtf {
+    repeated .PBClient.BingoInfo point = 1;
+}
+
+message ClientGetChampionHistoryTeamREQ {
+    required int32 Version = 1;
+    required int32 PlayerID = 2;
+}
+
+message ClientGetChampionHistoryTeamACK {
+    required int32 errNo = 1;
+}
+
+message ClientGetChampionHistoryTeamNTF {
+    repeated .PBClient.FighterAttr atk = 1;
+    repeated .PBClient.FighterAttr def = 2;
+    repeated int32 atkSkin = 3;
+    repeated int32 defSkin = 4;
+}
+
+message ClientChangeHeroLevelStarReq {
+    required int32 heroID = 1;
+    required int32 heroLevel = 2;
+    required int32 heroStar = 3;
+}
+
+message ClientChangeHeroLevelStarAck {
+    required int32 errNo = 1;
+}
+
+message ClientChangeHeroLevelStarNTF {
+    required .PBClient.HeroInfo heroInfo = 1;
+}
+
+message ClientChangeSEquipLevelStarReq {
+    required int32 targetID = 1;
+    required int32 level = 2;
+    required int32 grade = 3;
+}
+
+message ClientChangeSEquipLevelStarAck {
+    required int32 errNo = 1;
+}
+
+message ClientChangeSEquipLevelStarNTF {
+    required .PBClient.SpecialEquip specialEquip = 1;
+}
+
+message ClientDoubleBossReq {
+    required int32 bossID = 1;
+    required bool isAtk = 2;
+}
+
+message ClientDoubleBossAck {
+    required int32 errNo = 1;
+}
+
+message ClientDoubleBossNtf {
+    required .PBClient.BattleVideos video = 1;
+    repeated .PBClient.DoubleBossScore scores = 2;
+    required int64 maxTotalScore = 3;
+    repeated .PBClient.DoubleBossScore topScores = 4;
+    required int32 maxTotalRewardsScore = 5;
+}
+
+message ClientDoubleBossDataReq {
+}
+
+message ClientDoubleBossDataAck {
+    required int32 errNo = 1;
+}
+
+message DoubleBossScore {
+    required int32 bossID = 1;
+    required int32 bossUID = 2;
+    repeated int32 lockedHero = 3;
+    required int64 Score = 4;
+    repeated int64 param = 5;
+}
+
+message ClientDoubleBossDataNtf {
+    repeated .PBClient.DoubleBossScore topScore = 1;
+    repeated .PBClient.DoubleBossScore curScore = 2;
+    required int32 rewardsScore = 3;
+    repeated int32 claimedRewards = 4;
+}
+
+message ClientDoubleBossRankReq {
+}
+
+message ClientDoubleBossRankAck {
+    required int32 errNo = 1;
+}
+
+message ClientDoubleBossRankNtf {
+    repeated .PBClient.RankInfoNew info = 1;
+    optional .PBClient.RankInfoNew ownInfo = 2;
+}
+
+message ClientDoubleBossClaimRewardsReq {
+}
+
+message ClientDoubleBossClaimRewardsAck {
+    required int32 errNo = 1;
+}
+
+message ClientDoubleBossClaimRewardsNtf {
+    repeated .PBClient.GoodsItem reward = 1;
+    repeated int32 claimRewards = 2;
+}
+
+message RankInfoNew {
+    required int64 score = 1;
+    required int32 rank = 2;
+    required string nike = 3;
+    required int32 head = 4;
+    required int32 headFrame = 5;
+    required int32 level = 6;
+    required string title = 7;
+    required int32 id = 8;
+    required int32 menuRoleID = 9;
+    required int64 doneTime = 10;
+}
+
+message ClientDoubleBossDoneReq {
+}
+
+message ClientDoubleBossDoneAck {
+    required int32 errNo = 1;
+}
+
+message ClientDoubleBossDoneNtf {
+    repeated .PBClient.DoubleBossScore scores = 1;
+    required int64 maxTotalScore = 2;
+    repeated .PBClient.DoubleBossScore topScores = 3;
+    required int32 maxTotalRewardsScore = 4;
+}
